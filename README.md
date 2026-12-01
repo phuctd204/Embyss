@@ -51,6 +51,12 @@ node game/tools/validate.js
 
 Muốn đóng góp sự kiện hoặc hoàn cảnh mới, đọc `game/data/SCHEMA.md` trước.
 
+## Giấy phép
+
+[PolyForm Noncommercial 1.0.0](LICENSE). Bạn được xem, chạy thử, học từ mã và sửa để dùng cho mục đích **phi thương mại**. Dùng vào mục đích thương mại cần có sự cho phép của tác giả.
+
+*Licensed under PolyForm Noncommercial 1.0.0: free to use, study and modify for noncommercial purposes; commercial use needs permission.*
+
 ## Ghi công
 
 Biểu tượng từ [Lucide](https://lucide.dev) (giấy phép ISC, xem `icons-credits.json`). Font Anybody, Onest và JetBrains Mono từ Google Fonts.
