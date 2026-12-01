@@ -1,0 +1,75 @@
+/* Embyss play screen, eighth layer: the page follows the session. By day (body[data-time="day"]) the ground is white; by night it stays as before.
+   Boxes keep their own colours in both; only what sits straight on the page switches. Weather names carry a colour that fits the weather. Loaded last. */
+
+/* weather colours: [night header] / [day header] */
+.app .topbar__state .chip.wx { font-weight: 500; }
+.app .topbar__state .chip.wx-clear { color: var(--muted); }
+.app .topbar__state .chip.wx-heat { color: #ff5a5f; }
+.app .topbar__state .chip.wx-rain { color: #4a86ff; }
+.app .topbar__state .chip.wx-cold { color: #a6dcff; }
+.app .topbar__state .chip.wx-storm { color: #ffd23a; }
+.app .topbar__state .chip.wx-fog { color: #e6d77e; }
+
+/* ===== day ===== */
+body.app[data-time="day"] {
+  background: #fff;
+  /* boxes were drawn over a dark page, so the soft lines they mix with become solid */
+  --line: color-mix(in oklab, #eff0f1 11%, #18191b);
+  --line-strong: color-mix(in oklab, #eff0f1 20%, #18191b);
+}
+body.app[data-time="day"][data-view="play"] .topbar { background: #f1f5f9; border-bottom-color: rgba(24, 25, 27, .12); backdrop-filter: none; }
+body.app[data-time="day"][data-view="play"] .topbar__logo, body.app[data-time="day"][data-view="play"] .topbar__state .chip b { color: #18191b; }
+body.app[data-time="day"][data-view="play"] .topbar__state, body.app[data-time="day"][data-view="play"] .topplan__who { color: #4a4b4d; }
+body.app[data-time="day"][data-view="play"] .topplan__who b { color: #18191b; }
+body.app[data-time="day"][data-view="play"] .tool { color: #18191b; border-color: rgba(24, 25, 27, .38); }
+body.app[data-time="day"][data-view="play"] .tool:hover { color: var(--action); border-color: var(--action); }
+body.app[data-time="day"][data-view="play"] .topplan .seg.free { color: #4a4b4d; border-color: rgba(24, 25, 27, .38); background: rgba(24, 25, 27, .04); }
+body.app[data-time="day"][data-view="play"] .topplan .plan__ticks { color: #4a4b4d; }
+body.app[data-time="day"][data-view="play"] .topbar__state .chip.wx-clear { color: #3a3b3e; }
+body.app[data-time="day"][data-view="play"] .topbar__state .chip.wx-heat { color: #a61b16; }
+body.app[data-time="day"][data-view="play"] .topbar__state .chip.wx-rain { color: #1d4ed8; }
+body.app[data-time="day"][data-view="play"] .topbar__state .chip.wx-cold { color: #2f8fd8; }
+body.app[data-time="day"][data-view="play"] .topbar__state .chip.wx-storm { color: #a87500; }
+body.app[data-time="day"][data-view="play"] .topbar__state .chip.wx-fog { color: #8d7a12; }
+
+/* the log */
+body.app[data-time="day"] .feedbox { --ink: #18191b; --muted: #4a4b4d; --line: rgba(24, 25, 27, .14); --line-strong: rgba(24, 25, 27, .24); color: #18191b; }
+body.app[data-time="day"] .feedbox .label { color: #4a4b4d; border-bottom-color: rgba(24, 25, 27, .2); }
+body.app[data-time="day"] .feed .when { color: #5b5c5e; }
+body.app[data-time="day"] .feed li.k-evt { background: rgba(255, 164, 58, .22); }
+body.app[data-time="day"] .feedbox .delta { color: color-mix(in oklab, var(--c) 62%, #000); }
+body.app[data-time="day"] .feedbox .delta.neg { color: #b3261e; }
+
+/* the facts in the right column */
+body.app[data-time="day"] .plain > .label { color: #4a4b4d; border-bottom-color: rgba(24, 25, 27, .2); }
+body.app[data-time="day"] .facts li { color: #18191b; }
+body.app[data-time="day"] .facts li > .ic, body.app[data-time="day"] .facts li b { color: color-mix(in oklab, var(--c) 60%, #000); }
+body.app[data-time="day"] .plain > .inv-empty { color: #4a4b4d; }
+
+/* banners were translucent over the dark page: make them solid */
+.app .sessinfo.day, .app .sess.day { background: color-mix(in oklab, var(--c-amber) 55%, #18191b); }
+.app .sessinfo.night, .app .sess.night { background: color-mix(in oklab, var(--c-night) 55%, #18191b); }
+
+body.app[data-time="day"][data-view="play"] .topbar__state .chip:not(.wx) { color: #3a3b3e; }
+body.app[data-time="day"][data-view="play"] .topbar__state .chip .ic { color: currentColor; }
+
+/* ===== day: the deep boxes go back to the lighter fills ===== */
+body.app[data-time="day"] .act, body.app[data-time="day"] .act:disabled { background: color-mix(in oklab, var(--c) 40%, var(--line-strong)); }
+body.app[data-time="day"] .act:hover:not(:disabled) { background: var(--c); --ink: #18191b; --muted: color-mix(in oklab, #18191b 72%, transparent); color: #18191b; }
+body.app[data-time="day"] .act:hover:not(:disabled) .ic { color: #18191b; }
+body.app[data-time="day"] .gal__nav { background: color-mix(in oklab, var(--c-water) 40%, var(--line-strong)); }
+body.app[data-time="day"] .gal__nav:hover { background: var(--c-water); --ink: #18191b; color: #18191b; }
+body.app[data-time="day"] .gal__nav:hover .ic { color: #18191b; }
+body.app[data-time="day"] .bagbtn { background: color-mix(in oklab, var(--c-wood) 45%, var(--line-strong)); }
+body.app[data-time="day"] .bagbtn:hover, body.app[data-time="day"] .bag.open .bagbtn { background: var(--c-amber); --ink: #18191b; --muted: color-mix(in oklab, #18191b 72%, transparent); color: #18191b; }
+body.app[data-time="day"] .bagbtn:hover .ic, body.app[data-time="day"] .bag.open .bagbtn .ic { color: #18191b; }
+body.app[data-time="day"] .bagbtn:hover b, body.app[data-time="day"] .bag.open .bagbtn b { color: #18191b; }
+body.app[data-time="day"] .item { background: color-mix(in oklab, var(--c) 30%, var(--line)); }
+body.app[data-time="day"] button.item:hover { background: var(--c); --ink: #18191b; --muted: color-mix(in oklab, #18191b 72%, transparent); color: #18191b; }
+body.app[data-time="day"] button.item:hover .ic, body.app[data-time="day"] button.item:hover span, body.app[data-time="day"] button.item:hover b { color: #18191b; }
+body.app[data-time="day"] .bagsec__head { background: color-mix(in oklab, var(--c) 40%, var(--line-strong)); }
+body.app[data-time="day"] .bagsec__head:hover { background: var(--c); color: #18191b; }
+body.app[data-time="day"] .bagsec__head:hover .ic, body.app[data-time="day"] .bagsec__head:hover b, body.app[data-time="day"] .bagsec__head:hover .chev { color: #18191b; }
+
+/* no soft shadow or halo behind the action cards in the gallery */
+.app .gallery__track .act, .app .gallery__track .act:hover, .app .gallery__track .act.glow, .app .gallery__track .act:focus-visible { box-shadow: none; animation: none; }

@@ -1,0 +1,41 @@
+/* Embyss play screen, seventh layer: the bag is closed by default and opens on a click and closes on a click outside it. Three compartments
+   (food, materials, gear) open and close on a click. A soft red glow marks what can be used right now. Loaded last. */
+.app .bag { position: relative; }
+.app .bag__panel { display: none; position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 8; gap: var(--s-2); padding: var(--s-2); border-radius: var(--r-lg); background: color-mix(in oklab, var(--ink) 9%, var(--bg)); box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .65); max-height: min(70svh, 560px); overflow: auto; }
+.app .bag.open .bag__panel { display: grid; }
+/* a bridge so the pointer can travel from the button to the panel without it closing */
+.app .bag__panel::before { content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 6px; }
+.app #bagbody[hidden] { display: none; }
+
+.app .bagbtn { cursor: pointer; }
+.app .bagbtn .chev { display: none; }
+.app .bag.open .bagbtn { background: color-mix(in oklab, var(--c-wood) 38%, #000); }
+
+.app .bagsec { display: grid; gap: var(--s-2); }
+.app .bagsec__head { display: flex; align-items: center; gap: var(--s-3); width: 100%; padding: var(--s-3) var(--s-4); border: 0; border-radius: var(--r-md); background: color-mix(in oklab, var(--c) 58%, var(--deep-base)); color: var(--white); font-weight: 500; text-align: left; cursor: pointer; transition: background var(--dur) var(--ease); }
+.app .bagsec__head > .ic { color: var(--white); }
+.app .bagsec__head span { flex: 1; }
+.app .bagsec__head b { font: 500 13px/1 var(--font-mono); color: var(--soft); }
+.app .bagsec__head:hover { background: color-mix(in oklab, var(--c) 40%, #000); }
+.app .bagsec__head:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.app .bagsec__head .chev { display: inline-grid; transition: transform var(--dur) var(--ease); color: var(--white); }
+.app .bagsec__head .chev.open { transform: rotate(90deg); }
+.app .bagsec__body { padding: var(--s-1) 0 var(--s-2); }
+.app .bagsec__body .inv { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* the soft red glow for what can be used straight away */
+.app .glowdot { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #ff3b30; box-shadow: 0 0 6px 2px rgba(255, 59, 48, .75), 0 0 14px 5px rgba(255, 59, 48, .35); animation: glowpulse 2.2s ease-in-out infinite; }
+.app .bagbtn .glowdot, .app .bagsec__head .glowdot { margin-left: 2px; }
+.app .usedot { width: 8px; height: 8px; top: 7px; right: 7px; background: #ff3b30; box-shadow: 0 0 6px 2px rgba(255, 59, 48, .75), 0 0 12px 4px rgba(255, 59, 48, .35); animation: glowpulse 2.2s ease-in-out infinite; }
+@keyframes glowpulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .app .glowdot, .app .usedot { animation: none; opacity: .9; } }
+
+/* the open bag floats over the page, so its column must not clip it */
+.app .col-right { overflow: visible; max-height: none; }
+
+/* left column: the day banner stays put, only the list of people scrolls */
+.app .col-left { overflow: hidden; display: flex; flex-direction: column; gap: var(--s-4); padding-right: 0; }
+.app .col-left .sessinfo { flex: none; }
+.app .col-left .people { flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: 6px; }
+@media (max-width: 1100px) { .app .col-left { overflow: visible; } .app .col-left .people { overflow: visible; padding-right: 0; } }
+.app .gallery__track { scroll-snap-type: none; }

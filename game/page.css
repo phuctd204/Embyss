@@ -1,0 +1,123 @@
+/* Embyss landing: page CSS only where a visual needs it and the kit lacks it. */
+
+/* language switch: a plain word in the nav, set like .nav__link */
+.lang-btn { background: none; border: 0; cursor: pointer; font: 500 15px/1 var(--font-text); color: var(--ink); height: 44px; padding: 0 var(--s-3); }
+.lang-btn:hover { color: var(--action); }
+
+/* how: one row of three glyph panels */
+#how .panel { --p-h: 330px; display: grid; place-items: center; }
+.ic-cluster { display: grid; grid-template-columns: repeat(2, auto); gap: var(--s-7) var(--s-9); color: var(--ground-ink, #2a2622); }
+.ic-cluster .ic { --ic-s: 48px; }
+.ic-cluster .ic:first-child { color: #c2370f; }
+
+/* statement with the liquid-type moment: one headline across the wrap */
+.statement .wrap { display: flex; align-items: flex-start; }
+.statement h2 { font: var(--display-weight) clamp(44px, 8.2vw, 124px)/1.02 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: var(--display-tracking-xl); max-width: 14ch; margin: 0; }
+
+/* world: eight scenes in the panels */
+#world .panel { --p-h: 118px; padding: 0; overflow: clip; }
+#world .scene { width: 100%; height: 100%; display: block; }
+.scene .a { fill: #1b1e21; } .scene .b { fill: #23272b; } .scene .c { fill: #31373d; } .scene .l { fill: #ff4a1f; }
+.scene .w { fill: none; stroke: #9fb4c2; stroke-opacity: .5; stroke-width: 1.5; }
+@media (max-width: 1023px) { #world .panel { --p-h: 150px; } }
+
+/* crew: the survivors and what they carry, drawn as the game draws them */
+.crew-mock { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-7); display: grid; gap: var(--s-7); min-height: 420px; align-content: center; }
+.crew-mock__list, .crew-mock__items { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-4); }
+.crew-mock__list li { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(80px, 140px); align-items: center; gap: var(--s-4); }
+.crew-mock__name { font-weight: 500; }
+.crew-mock__bar { height: 8px; border-radius: 4px; background: color-mix(in oklab, var(--ink) 12%, transparent); position: relative; overflow: clip; }
+.crew-mock__bar::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); background: color-mix(in oklab, var(--ink) 70%, transparent); border-radius: 4px; }
+.crew-mock__list li:first-child .crew-mock__bar::after { background: var(--accent); }
+.crew-mock__items { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+.crew-mock__items li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); padding: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--bg); }
+.crew-mock__items b { font: 500 var(--t-small)/1 var(--font-mono); }
+@media (max-width: 639px) { .crew-mock { padding: var(--s-4); } .crew-mock__items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* modes */
+.modes-mock { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: var(--s-7); display: grid; gap: var(--s-8); justify-items: center; min-height: 420px; align-content: center; }
+.mode-art { display: flex; align-items: center; gap: var(--s-3); }
+.mode-art--classic span { width: 22px; height: 22px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 16%, transparent); display: grid; place-items: center; }
+.mode-art--classic span.on { width: 44px; height: 44px; background: var(--accent); color: var(--accent-ink); }
+.mode-art--endless { align-items: flex-end; height: 120px; }
+.mode-art--endless i { width: 26px; height: var(--v); border-radius: 4px 4px 0 0; background: color-mix(in oklab, var(--ink) 55%, transparent); }
+.mode-art--endless i:last-child { background: var(--accent); }
+@media (max-width: 639px) { .mode-art--classic span { width: 14px; height: 14px; } .mode-art--classic span.on { width: 32px; height: 32px; } .mode-art { gap: var(--s-2); } .mode-art--endless i { width: 18px; } }
+
+@media (max-width: 639px) { #how .panel { --p-h: 190px; } .ic-cluster { gap: var(--s-5) var(--s-7); } }
+
+/* hero: no box, the words stand straight on the key art (the left of the art is its calm, dark side) */
+.hero__over > :first-child {
+  background: none; color: #eff0f1; padding: var(--s-5) var(--s-5) var(--s-5) var(--s-2);
+  --bg: #18191b; --ink: #eff0f1; --muted: #b9bbbf; --action: var(--p-accent); --action-ink: var(--p-accent-ink);
+  --line: rgba(255, 255, 255, .2); --line-strong: rgba(255, 255, 255, .45);
+}
+.hero__over .hero__lead { color: #e4e5e7; }
+@media (max-width: 1023px) { .hero__over > :first-child { padding: var(--s-5) var(--s-3); } }
+
+/* a section is at least one screen and grows with its content, so a short window never cuts it off */
+main > section.section:not(.statement), footer.closing { height: auto; min-height: 100svh; }
+@media (max-width: 639px) { main > section.section:not(.statement), footer.closing { min-height: 100lvh; } }
+
+/* round two of the gate */
+/* phone and tablet: the words sit on the dark top of the key art and the ember stays visible below them */
+@media (max-width: 1023px) { .hero--film .hero__media { justify-content: flex-start; } .hero__over { align-items: start; } }
+/* the place cards fit one screen: the heading runs on one line and the scenes are a little lower */
+#world .section-head { max-width: none; }
+#world .panel { --p-h: 104px; }
+/* every filled main action looks the same: the ember accent, also on the closing slab */
+footer.footer--statement { --action: var(--p-accent); --action-ink: var(--p-accent-ink); }
+.modes-mock { min-height: 520px; }
+@media (max-width: 639px) { main > #how { min-height: 200lvh; } }
+
+/* round three of the gate */
+footer.footer--statement :focus-visible { outline-color: var(--ground-ink, #2a2622); }
+@media (max-width: 639px) {
+  main > #world { min-height: 200lvh; }
+  #world .world-grid > .card { grid-column: auto / span 6; }
+  #world .panel { --p-h: 96px; }
+  #world .card h3 { font-size: 16px; }
+  #world .card p { font-size: 14px; line-height: 1.4; }
+}
+
+
+/* white and graphite sections in turn */
+.scene .a { fill: #1b1e21; }
+
+/* how: the three cards share one height and their panels line up at the bottom */
+#how .grid { align-items: stretch; }
+#how .card { display: flex; flex-direction: column; height: 100%; }
+#how .card .panel { margin-top: auto; width: 100%; }
+#how .card .panel { flex: none; height: var(--p-h); min-height: 0; }
+/* always a clear gap between the words and the panel under them */
+#how .card p { margin-bottom: var(--s-6); }
+
+/* the header is the blue of the game's header; the closing slab is pale yellow */
+header.nav {
+  --bg: var(--header-blue); --ink: #eff0f1; --muted: #b0b2b7;
+  --line: rgba(255, 255, 255, .14); --line-strong: rgba(255, 255, 255, .34);
+  background: var(--header-blue); color: #eff0f1;
+}
+footer.footer--statement { background: #fcf1c4; color: #18191b; --bg: #fcf1c4; --surface: #f4e4a8; --ink: #18191b; --muted: #4a4b4d; --line: rgba(24, 25, 27, .16); --line-strong: rgba(24, 25, 27, .38); --ground-ink: #18191b; }
+
+/* places: room between the picture and its words, and between the title and its line */
+#world .card { gap: 0; }
+#world .card .panel { margin-bottom: var(--s-4); }
+#world .card h3 { margin: 0 0 var(--s-2); }
+#world .card p { margin: 0; line-height: 1.5; }
+#world .grid { row-gap: var(--s-7); }
+
+/* hero: the "see the places" link does not change when the pointer is over it */
+.hero--film .btn--secondary, .hero--film .btn--secondary:hover, .hero--film .btn--secondary:active { background: none; border-color: transparent; color: inherit; transform: none; box-shadow: none; }
+.hero--film .btn--secondary:hover { text-decoration-color: currentColor; }
+html:not([data-motion="off"]) .hero--film .btn--secondary:hover, html:not([data-motion="off"]) .hero--film .btn--secondary:active { background: none; border-color: transparent; transform: none; box-shadow: none; }
+
+/* places: the pictures keep their hover (lift and shadow) but have no edge line of any kind */
+#world .panel::after { display: none; }
+
+/* statement: a second line in flame red under the headline */
+.statement .wrap { flex-direction: column; gap: var(--s-7); }
+.statement__fire { margin: 0; max-width: 30ch; font: var(--display-weight) clamp(26px, 3.8vw, 52px)/1.12 var(--font-display); font-stretch: var(--display-stretch); letter-spacing: var(--display-tracking); color: #e8380f; }
+/* statement: the headline is flame red, the line under it is the ink colour */
+.statement h2, .statement h2.mo-lt__type { color: #e8380f; }
+.statement__fire { color: var(--ink); }

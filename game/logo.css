@@ -1,0 +1,5 @@
+:root { --header-blue: color-mix(in oklab, #18191b 82%, #4aa8ff); }
+/* The Embyss wordmark: the name itself, with the two closing s drawn as flames. */
+.nav__logo, .topbar__logo { display: inline-flex; align-items: baseline; gap: 0; font-family: var(--font-display); font-stretch: var(--display-stretch); letter-spacing: -0.02em; }
+.logo__s { height: .86em; width: auto; margin-left: .02em; margin-bottom: -.034em; overflow: visible; flex: none; }
+.logo__s + .logo__s { margin-left: .01em; }

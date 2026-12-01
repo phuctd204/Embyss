@@ -1,0 +1,245 @@
+# Vật phẩm trong Embyss
+
+Nguồn: bảng tìm kiếm theo địa điểm (Tìm nước, Tìm thức ăn, Thu nhặt vật liệu, Thám hiểm), công thức chế tạo, đồ khởi đầu của hoàn cảnh, thưởng từ sự kiện.
+
+## THỰC PHẨM (nước và đồ ăn) (12)
+
+- **Nước sạch** (`water`, water)
+  - Công dụng: uống được (1 nước/phần); nguyên liệu cho: Pha trà thảo mộc
+  - Nguồn: Tìm nước (mọi nơi); đồ khởi đầu của 20 hoàn cảnh; thưởng từ 26 sự kiện
+- **Lương thực** (`food`, food)
+  - Công dụng: ăn được (1 thức ăn/phần); nguyên liệu cho: Ép thanh năng lượng
+  - Nguồn: Tìm thức ăn (Thành phố đổ nát, Hang động); đồ khởi đầu của 6 hoàn cảnh; thưởng từ 20 sự kiện
+- **Trái dừa** (`coconut`, water)
+  - Công dụng: uống được (1 nước/phần)
+  - Nguồn: Tìm nước (Đảo hoang, Rừng nhiệt đới); thưởng từ 1 sự kiện
+- **Cá** (`fish`, food)
+  - Công dụng: ăn được (1 thức ăn/phần)
+  - Nguồn: Tìm thức ăn (Đảo hoang, Rừng nhiệt đới, Núi tuyết, Đầm lầy, Hẻm núi, Hang động); thưởng từ 6 sự kiện
+- **Thịt** (`meat`, food)
+  - Công dụng: ăn được (2 thức ăn/phần)
+  - Nguồn: Tìm thức ăn (Đảo hoang, Sa mạc, Rừng nhiệt đới, Núi tuyết, Đầm lầy, Hẻm núi, Hang động); thưởng từ 10 sự kiện
+- **Quả mọng** (`berries`, food)
+  - Công dụng: ăn được (1 thức ăn/phần)
+  - Nguồn: Tìm thức ăn (Sa mạc, Rừng nhiệt đới, Núi tuyết, Đầm lầy, Hẻm núi, Hang động); thưởng từ 1 sự kiện
+- **Trái cây** (`fruit`, food)
+  - Công dụng: ăn được (1 thức ăn/phần)
+  - Nguồn: Tìm thức ăn (Đảo hoang, Sa mạc, Rừng nhiệt đới, Thành phố đổ nát, Đầm lầy, Hẻm núi); Tìm nước (Rừng nhiệt đới); thưởng từ 1 sự kiện
+- **Trứng** (`eggs`, food)
+  - Công dụng: ăn được (1 thức ăn/phần)
+  - Nguồn: Tìm thức ăn (Đảo hoang, Sa mạc, Rừng nhiệt đới, Đầm lầy, Hẻm núi); thưởng từ 2 sự kiện
+- **Đồ hộp** (`cannedfood`, food)
+  - Công dụng: ăn được (2 thức ăn/phần)
+  - Nguồn: Thám hiểm (Đảo hoang, Thành phố đổ nát); Tìm thức ăn (Núi tuyết, Thành phố đổ nát); đồ khởi đầu của 1 hoàn cảnh; thưởng từ 25 sự kiện
+- **Khẩu phần quân đội** (`mre`, food)
+  - Công dụng: ăn được (3 thức ăn/phần)
+  - Nguồn: Thám hiểm (Núi tuyết); Tìm thức ăn (Thành phố đổ nát); đồ khởi đầu của 8 hoàn cảnh; thưởng từ 2 sự kiện
+- **Can nước lớn** (`waterjug`, water)
+  - Công dụng: uống được (3 nước/phần)
+  - Nguồn: Tìm nước (Đảo hoang, Sa mạc, Núi tuyết, Thành phố đổ nát, Đầm lầy, Hẻm núi, Hang động); đồ khởi đầu của 4 hoàn cảnh; thưởng từ 1 sự kiện
+- **Thanh năng lượng** (`ration_bar`, food)
+  - Công dụng: dùng từ túi: Thể lực +30 (Hồi 30 thể lực)
+  - Nguồn: Thám hiểm (mọi nơi); Chế tạo: Ép thanh năng lượng [Lương thực 2]
+
+## NGUYÊN LIỆU (11)
+
+- **Gỗ** (`wood`, material)
+  - Công dụng: nguyên liệu cho: Làm đuốc, Làm rìu đá, Chuốt giáo, Làm cung, Làm xẻng, Rèn dao rựa…; xây: Chỗ trú, Lửa trại, Vườn nhỏ, Bẫy và lưới, Hàng rào, Tháp quan sát, Xưởng; đốt lửa và khói báo hiệu
+  - Nguồn: Thu nhặt vật liệu (mọi nơi); thưởng từ 10 sự kiện
+- **Sợi cây** (`fiber`, material)
+  - Công dụng: nguyên liệu cho: Bện dây thừng, Làm rìu đá, Chuốt giáo, Làm cần câu, Làm cung, Đan lưới đánh cá…; xây: Chỗ trú, Máng hứng mưa, Vườn nhỏ, Bẫy và lưới
+  - Nguồn: Thu nhặt vật liệu (Đảo hoang, Sa mạc, Rừng nhiệt đới, Núi tuyết, Đầm lầy, Hẻm núi, Hang động); thưởng từ 4 sự kiện
+- **Đá** (`stone`, material)
+  - Công dụng: nguyên liệu cho: Làm rìu đá, Chuốt giáo; xây: Lửa trại, Xưởng
+  - Nguồn: Thu nhặt vật liệu (mọi nơi); thưởng từ 2 sự kiện
+- **Phế liệu kim loại** (`scrap`, material)
+  - Công dụng: nguyên liệu cho: Làm cần câu, Gò bình nước, Làm xẻng, Đánh bóng gương tín hiệu, Rèn dao rựa, Uốn xà beng…; xây: Máng hứng mưa, Tháp quan sát, Xưởng
+  - Nguồn: Thám hiểm (Đảo hoang, Sa mạc, Rừng nhiệt đới, Thành phố đổ nát, Đầm lầy, Hẻm núi, Hang động); Thu nhặt vật liệu (Sa mạc, Núi tuyết, Thành phố đổ nát, Hẻm núi, Hang động); đồ khởi đầu của 2 hoàn cảnh; thưởng từ 36 sự kiện
+- **Dây thừng** (`rope`, material)
+  - Công dụng: nguyên liệu cho: Làm cung, Đan lưới đánh cá, Dựng lều gọn; xây: Bẫy và lưới, Hàng rào, Tháp quan sát
+  - Nguồn: Thu nhặt vật liệu (Đảo hoang, Thành phố đổ nát, Hẻm núi, Hang động); Thám hiểm (Đảo hoang, Rừng nhiệt đới, Hẻm núi, Hang động); Chế tạo: Bện dây thừng [Sợi cây 3]; đồ khởi đầu của 7 hoàn cảnh; thưởng từ 21 sự kiện
+- **Vải** (`cloth`, material)
+  - Công dụng: nguyên liệu cho: Cắt băng gạc, Làm đuốc, Gò bình nước, Khâu tấm bạt, Khâu chăn, Băng thảo dược…; xây: Máng hứng mưa
+  - Nguồn: Thám hiểm (mọi nơi); Thu nhặt vật liệu (Sa mạc, Thành phố đổ nát, Đầm lầy); đồ khởi đầu của 18 hoàn cảnh; thưởng từ 26 sự kiện
+- **Nhiên liệu** (`fuel`, material)
+  - Công dụng: nguyên liệu cho: Lắp đèn bão, Chế pháo sáng
+  - Nguồn: Thám hiểm (Sa mạc, Núi tuyết, Đầm lầy, Hẻm núi); đồ khởi đầu của 3 hoàn cảnh; thưởng từ 5 sự kiện
+- **Động cơ** (`engine`, material)
+  - Công dụng: dùng từ túi: 2 giờ (Cần 1 nhiên liệu: chạy máy sạc được 2 pin)
+  - Nguồn: Thám hiểm (Sa mạc); đồ khởi đầu của 1 hoàn cảnh; thưởng từ 1 sự kiện
+- **Tấm pin mặt trời** (`solar`, material)
+  - Công dụng: dùng từ túi: 2 giờ (Ban ngày: phơi nắng sạc được 1 pin); nguyên liệu cho: Lắp bộ sạc mặt trời
+  - Nguồn: Thám hiểm (Sa mạc, Thành phố đổ nát); đồ khởi đầu của 1 hoàn cảnh; thưởng từ 2 sự kiện
+- **Dây điện** (`wire`, material)
+  - Công dụng: nguyên liệu cho: Lắp bộ sạc mặt trời
+  - Nguồn: Thu nhặt vật liệu (Thành phố đổ nát); đồ khởi đầu của 3 hoàn cảnh; thưởng từ 6 sự kiện
+- **Tấm bạt** (`tarp`, material)
+  - Công dụng: nguyên liệu cho: Dựng lều gọn
+  - Nguồn: Thám hiểm (Sa mạc, Đầm lầy); Chế tạo: Khâu tấm bạt [Vải 3 + Sợi cây 2]; đồ khởi đầu của 5 hoàn cảnh; thưởng từ 1 sự kiện
+
+## VẬT DỤNG (thuốc, vũ khí, công cụ, tín hiệu, trao đổi, khác) (54)
+
+- **Thuốc** (`medicine`, medicine)
+  - Công dụng: dùng từ túi: Máu +30 (Hồi 30 máu)
+  - Nguồn: Thám hiểm (Thành phố đổ nát); thưởng từ 13 sự kiện
+- **Băng gạc** (`bandage`, medicine)
+  - Công dụng: dùng từ túi: Máu +15 (Hồi 15 máu)
+  - Nguồn: Thám hiểm (Thành phố đổ nát); Chế tạo: Cắt băng gạc [Vải 1] / Băng thảo dược [Thảo dược 1 + Vải 1]; đồ khởi đầu của 2 hoàn cảnh; thưởng từ 3 sự kiện
+- **Dao** (`knife`, weapon)
+  - Công dụng: vũ khí 1; bonus tìm thức ăn +1
+  - Nguồn: Chế tạo: Mài dao [Phế liệu kim loại 2 + Gỗ 1]; đồ khởi đầu của 5 hoàn cảnh; thưởng từ 8 sự kiện
+- **Rìu** (`axe`, tool)
+  - Công dụng: vũ khí 1; bonus thu vật liệu +1
+  - Nguồn: Chế tạo: Làm rìu đá [Gỗ 1 + Đá 2 + Sợi cây 1]; thưởng từ 1 sự kiện
+- **Giáo** (`spear`, weapon)
+  - Công dụng: vũ khí 2; bonus tìm thức ăn +1
+  - Nguồn: Chế tạo: Chuốt giáo [Gỗ 2 + Sợi cây 1 + Đá 1]; thưởng từ 1 sự kiện
+- **Cung tên** (`bow`, weapon)
+  - Công dụng: vũ khí 3; bonus tìm thức ăn +2
+  - Nguồn: Chế tạo: Làm cung [Gỗ 2 + Dây thừng 1 + Sợi cây 1]; thưởng từ 1 sự kiện
+- **Cần câu tự chế** (`fishline`, tool)
+  - Công dụng: bonus tìm thức ăn +1
+  - Nguồn: Chế tạo: Làm cần câu [Sợi cây 2 + Phế liệu kim loại 1]; đồ khởi đầu của 1 hoàn cảnh; thưởng từ 2 sự kiện
+- **Đá lửa** (`flint`, tool)
+  - Công dụng: dùng từ túi: 2 giờ (Nhóm (lại) lửa trại khi lửa đã tắt)
+  - Nguồn: Thám hiểm (Núi tuyết); đồ khởi đầu của 2 hoàn cảnh; thưởng từ 1 sự kiện
+- **Đuốc** (`torch`, tool)
+  - Công dụng: bonus thám hiểm +1
+  - Nguồn: Thám hiểm (Hang động); Chế tạo: Làm đuốc [Gỗ 1 + Vải 1]; đồ khởi đầu của 1 hoàn cảnh
+- **Bình chứa nước** (`bottle`, tool)
+  - Công dụng: bonus tìm nước +1
+  - Nguồn: Chế tạo: Gò bình nước [Phế liệu kim loại 2 + Vải 1]; đồ khởi đầu của 10 hoàn cảnh; thưởng từ 1 sự kiện
+- **Pháo sáng** (`flare`, signal)
+  - Công dụng: bắn pháo sáng (tín hiệu mạnh)
+  - Nguồn: Chế tạo: Chế pháo sáng [Nhiên liệu 1 + Vải 1 + Phế liệu kim loại 1]; đồ khởi đầu của 3 hoàn cảnh; thưởng từ 2 sự kiện
+- **Radio** (`radio`, signal)
+  - Công dụng: dùng từ túi: tin tức, cứu hộ +8, 2 giờ (Cần 1 pin: dò sóng, bắt tin tức, cứu hộ nhanh hơn)
+  - Nguồn: Thám hiểm (Thành phố đổ nát); đồ khởi đầu của 4 hoàn cảnh; thưởng từ 1 sự kiện
+- **Pin** (`battery`, misc)
+  - Công dụng: (vật phẩm thường, dùng trong sự kiện hoặc trao đổi)
+  - Nguồn: Thám hiểm (Thành phố đổ nát, Hang động); Chế tạo: Lắp bộ sạc mặt trời [Tấm pin mặt trời 1 + Dây điện 1]; đồ khởi đầu của 4 hoàn cảnh; thưởng từ 7 sự kiện
+- **Bản đồ** (`map`, misc)
+  - Công dụng: bonus thám hiểm +1
+  - Nguồn: Thám hiểm (Đảo hoang, Núi tuyết, Hẻm núi, Hang động); đồ khởi đầu của 6 hoàn cảnh; thưởng từ 8 sự kiện
+- **La bàn** (`compass`, misc)
+  - Công dụng: bonus thám hiểm +1
+  - Nguồn: Thám hiểm (Đảo hoang, Sa mạc, Hẻm núi); đồ khởi đầu của 3 hoàn cảnh; thưởng từ 1 sự kiện
+- **Đồ đổi chác** (`trinket`, trade)
+  - Công dụng: dùng từ túi: 2 giờ (Đổi cho người đi ngang lấy 1 thức ăn)
+  - Nguồn: Thám hiểm (Sa mạc, Thành phố đổ nát, Hang động); thưởng từ 7 sự kiện
+- **Hạt giống** (`seeds`, misc)
+  - Công dụng: dùng từ túi: 2 giờ (Cần vườn nhỏ: gieo hạt, thu thêm 3 thức ăn)
+  - Nguồn: Thu nhặt vật liệu (Đảo hoang, Rừng nhiệt đới, Đầm lầy); thưởng từ 2 sự kiện
+- **Kháng sinh** (`antibiotics`, medicine)
+  - Công dụng: dùng từ túi: Máu +40 (Hồi 40 máu)
+  - Nguồn: Thám hiểm (Thành phố đổ nát); đồ khởi đầu của 1 hoàn cảnh; thưởng từ 1 sự kiện
+- **Thảo dược** (`herbs`, medicine)
+  - Công dụng: dùng từ túi: Máu +10 (Hồi 10 máu); nguyên liệu cho: Băng thảo dược, Giã thuốc đắp, Pha trà thảo mộc
+  - Nguồn: Thu nhặt vật liệu (Rừng nhiệt đới); Thám hiểm (Rừng nhiệt đới, Đầm lầy); đồ khởi đầu của 2 hoàn cảnh; thưởng từ 2 sự kiện
+- **Thuốc giải độc** (`antidote`, medicine)
+  - Công dụng: dùng từ túi: Máu +12 (Giải độc, hồi 12 máu)
+  - Nguồn: Thám hiểm (Rừng nhiệt đới, Đầm lầy)
+- **Túi sơ cứu** (`firstaid`, medicine)
+  - Công dụng: dùng từ túi: Máu +45 (Hồi 45 máu)
+  - Nguồn: Thám hiểm (Núi tuyết); đồ khởi đầu của 3 hoàn cảnh
+- **Dao rựa** (`machete`, weapon)
+  - Công dụng: vũ khí 2; bonus thu vật liệu +1
+  - Nguồn: Thám hiểm (Rừng nhiệt đới); Chế tạo: Rèn dao rựa [Phế liệu kim loại 2 + Gỗ 1 + Sợi cây 1]; đồ khởi đầu của 1 hoàn cảnh
+- **Súng lục** (`pistol`, weapon)
+  - Công dụng: vũ khí 3
+  - Nguồn: Thám hiểm (Thành phố đổ nát); đồ khởi đầu của 2 hoàn cảnh; thưởng từ 3 sự kiện
+- **Xà beng** (`crowbar`, weapon)
+  - Công dụng: vũ khí 1; bonus thám hiểm +1
+  - Nguồn: Thám hiểm (Thành phố đổ nát, Hẻm núi, Hang động); Chế tạo: Uốn xà beng [Phế liệu kim loại 3]; đồ khởi đầu của 2 hoàn cảnh; thưởng từ 2 sự kiện
+- **Xẻng** (`shovel`, tool)
+  - Công dụng: bonus tìm nước +1
+  - Nguồn: Thám hiểm (Hẻm núi); Chế tạo: Làm xẻng [Gỗ 2 + Phế liệu kim loại 1 + Sợi cây 1]; đồ khởi đầu của 2 hoàn cảnh
+- **Lưới đánh cá** (`net`, tool)
+  - Công dụng: bonus tìm thức ăn +2
+  - Nguồn: Thám hiểm (Đầm lầy); Chế tạo: Đan lưới đánh cá [Sợi cây 3 + Dây thừng 1]; đồ khởi đầu của 2 hoàn cảnh; thưởng từ 1 sự kiện
+- **Cuốc chim** (`pickaxe`, tool)
+  - Công dụng: bonus thu vật liệu +2
+  - Nguồn: Thám hiểm (Hẻm núi, Hang động); Chế tạo: Rèn cuốc chim [Gỗ 2 + Phế liệu kim loại 2 + Sợi cây 1]; đồ khởi đầu của 2 hoàn cảnh
+- **Đèn bão** (`lantern`, tool)
+  - Công dụng: bonus thám hiểm +1
+  - Nguồn: Thám hiểm (Hang động); Chế tạo: Lắp đèn bão [Nhiên liệu 1 + Phế liệu kim loại 2]; đồ khởi đầu của 5 hoàn cảnh; thưởng từ 5 sự kiện
+- **Ống nhòm** (`binoculars`, tool)
+  - Công dụng: bonus thám hiểm +1
+  - Nguồn: Thám hiểm (Hẻm núi); đồ khởi đầu của 5 hoàn cảnh
+- **Lều** (`tent`, tool)
+  - Công dụng: dùng từ túi: Máu +8, Thể lực +10, Tinh thần +10, 4 giờ (Dựng lều nghỉ tạm: hồi 8 máu, 10 thể lực, 10 tinh thần)
+  - Nguồn: Thám hiểm (Núi tuyết); Chế tạo: Dựng lều gọn [Tấm bạt 1 + Dây thừng 2]; đồ khởi đầu của 1 hoàn cảnh; thưởng từ 1 sự kiện
+- **Chăn** (`blanket`, misc)
+  - Công dụng: dùng từ túi: Tinh thần +10 (Hồi 10 tinh thần)
+  - Nguồn: Thám hiểm (Núi tuyết); Chế tạo: Khâu chăn [Vải 3 + Sợi cây 1]; đồ khởi đầu của 3 hoàn cảnh; thưởng từ 3 sự kiện
+- **Gương tín hiệu** (`signalmirror`, signal)
+  - Công dụng: dùng từ túi: 2 giờ (Ban ngày: chớp gương báo hiệu, tín hiệu +1)
+  - Nguồn: Thám hiểm (Sa mạc, Hẻm núi); Chế tạo: Đánh bóng gương tín hiệu [Phế liệu kim loại 2 + Vải 1]; đồ khởi đầu của 1 hoàn cảnh; thưởng từ 1 sự kiện
+- **Điện thoại vệ tinh** (`satphone`, signal)
+  - Công dụng: dùng từ túi: tin tức, cứu hộ +22, 2 giờ (Cần 1 pin: gọi cứu hộ, cứu hộ nhanh hơn rất nhiều)
+  - Nguồn: Thám hiểm (Thành phố đổ nát)
+- **Trang sức** (`jewelry`, trade)
+  - Công dụng: dùng từ túi: 2 giờ (Đổi lấy 1 khẩu phần quân đội và 1 nước)
+  - Nguồn: Thám hiểm (Sa mạc, Thành phố đổ nát, Hang động); đồ khởi đầu của 2 hoàn cảnh; thưởng từ 1 sự kiện
+- **Thuốc lá** (`tobacco`, trade)
+  - Công dụng: dùng từ túi: Tinh thần +8 (Hút để bớt căng thẳng, hồi 8 tinh thần)
+  - Nguồn: Thám hiểm (Hẻm núi); đồ khởi đầu của 4 hoàn cảnh
+- **Rượu mạnh** (`liquor`, misc)
+  - Công dụng: dùng từ túi: Tinh thần +15 (Hồi 15 tinh thần)
+  - Nguồn: Thám hiểm (Thành phố đổ nát, Hẻm núi); đồ khởi đầu của 3 hoàn cảnh
+- **Cuốn sách** (`book`, misc)
+  - Công dụng: dùng từ túi: Tinh thần +8 (Hồi 8 tinh thần)
+  - Nguồn: Thám hiểm (Thành phố đổ nát); đồ khởi đầu của 6 hoàn cảnh; thưởng từ 2 sự kiện
+- **Tấm ảnh** (`photo`, misc)
+  - Công dụng: dùng từ túi: Tinh thần +10 (Ngắm ảnh người thân, hồi 10 tinh thần)
+  - Nguồn: Thám hiểm (Thành phố đổ nát, Hang động); đồ khởi đầu của 2 hoàn cảnh; thưởng từ 2 sự kiện
+- **Chìa khóa** (`key`, misc)
+  - Công dụng: dùng từ túi: 2 giờ (Mở một tủ khóa cũ, lấy đồ bên trong)
+  - Nguồn: Thám hiểm (Hang động); đồ khởi đầu của 2 hoàn cảnh; thưởng từ 2 sự kiện
+- **Áo phao** (`lifejacket`, misc)
+  - Công dụng: bonus tìm thức ăn +1
+  - Nguồn: Thám hiểm (Đảo hoang, Đầm lầy); đồ khởi đầu của 5 hoàn cảnh; thưởng từ 1 sự kiện
+- **Sổ tay câu cá** (`manual_fishing`, misc)
+  - Công dụng: dùng từ túi: dạy kỹ năng câu cá giỏi hơn, 4 giờ (Đọc để học câu cá giỏi hơn)
+  - Nguồn: Thám hiểm (mọi nơi)
+- **Sổ tay săn bắt** (`manual_hunting`, misc)
+  - Công dụng: dùng từ túi: dạy kỹ năng săn bắt giỏi hơn, 4 giờ (Đọc để học săn bắt giỏi hơn)
+  - Nguồn: Thám hiểm (mọi nơi)
+- **Sổ tay đặt bẫy** (`manual_trapping`, misc)
+  - Công dụng: dùng từ túi: dạy kỹ năng đặt bẫy giỏi hơn, 4 giờ (Đọc để học đặt bẫy giỏi hơn)
+  - Nguồn: Thám hiểm (mọi nơi)
+- **Sách dựng nhà dã chiến** (`manual_building`, misc)
+  - Công dụng: dùng từ túi: dạy kỹ năng xây dựng giỏi hơn, 4 giờ (Đọc để học xây dựng giỏi hơn)
+  - Nguồn: Thám hiểm (mọi nơi)
+- **Cẩm nang sơ cứu** (`manual_medicine`, misc)
+  - Công dụng: dùng từ túi: dạy kỹ năng sơ cứu giỏi hơn, 4 giờ (Đọc để học sơ cứu giỏi hơn)
+  - Nguồn: Thám hiểm (mọi nơi)
+- **Giáo trình định hướng** (`manual_navigation`, misc)
+  - Công dụng: dùng từ túi: dạy kỹ năng định hướng giỏi hơn, 4 giờ (Đọc để học định hướng giỏi hơn)
+  - Nguồn: Thám hiểm (mọi nơi)
+- **Nhật ký đài vô tuyến** (`radio_log`, misc)
+  - Công dụng: dùng từ túi: tin tức, cứu hộ +12, 2 giờ (Đọc để biết thêm tin tức, cứu hộ đến sớm hơn)
+  - Nguồn: Thám hiểm (mọi nơi)
+- **Tờ báo cũ** (`old_newspaper`, misc)
+  - Công dụng: dùng từ túi: tin tức, cứu hộ +9, 2 giờ (Đọc để biết thêm tin tức, cứu hộ đến sớm hơn)
+  - Nguồn: Thám hiểm (mọi nơi)
+- **Hải đồ** (`sea_chart`, misc)
+  - Công dụng: dùng từ túi: tin tức, cứu hộ +14, 2 giờ (Đọc để biết thêm tin tức, cứu hộ đến sớm hơn)
+  - Nguồn: Thám hiểm (mọi nơi)
+- **Tờ rơi cứu hộ** (`rescue_leaflet`, misc)
+  - Công dụng: dùng từ túi: tin tức, cứu hộ +10, 2 giờ (Đọc để biết thêm tin tức, cứu hộ đến sớm hơn)
+  - Nguồn: Thám hiểm (mọi nơi)
+- **Bản đồ nơi trú ẩn** (`shelter_map`, misc)
+  - Công dụng: dùng từ túi: tin tức, cứu hộ +4, +1 chỗ trú, 2 giờ (Biết thêm một nơi trú ẩn, nhóm có thêm chỗ cho một người)
+  - Nguồn: Thám hiểm (mọi nơi)
+- **Trà thảo mộc nóng** (`hot_tea`, medicine)
+  - Công dụng: dùng từ túi: Thể lực +15, Tinh thần +8 (Hồi 15 thể lực, 8 tinh thần)
+  - Nguồn: Chế tạo: Pha trà thảo mộc [Nước sạch 1 + Thảo dược 1]
+- **Thuốc kích thích** (`stimulant`, medicine)
+  - Công dụng: dùng từ túi: Máu -6, Thể lực +40 (Hồi 40 thể lực, mất 6 máu)
+  - Nguồn: Thám hiểm (mọi nơi)
+- **Thuốc đắp** (`poultice`, medicine)
+  - Công dụng: dùng từ túi: Máu +25 (Hồi 25 máu)
+  - Nguồn: Chế tạo: Giã thuốc đắp [Thảo dược 2 + Vải 1]
+
+Tổng: 77 vật phẩm.

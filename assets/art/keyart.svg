@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <style>
+    .flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 2.4s ease-in-out 2; }
+    .glow { animation: breathe 2.4s ease-in-out 2; }
+    .spark { animation: rise 2.4s ease-out 2 both; }
+    .s2 { animation-delay: .5s; } .s3 { animation-delay: 1s; } .s4 { animation-delay: .3s; } .s5 { animation-delay: .8s; }
+    @keyframes flick { 0%,100% { transform: scale(1,1); } 30% { transform: scale(1.04,.95); } 60% { transform: scale(.97,1.05); } }
+    @keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: .78; } }
+    @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-190px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .flame, .glow, .spark { animation: none; } .spark { opacity: .7; } }
+  </style>
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#031a2e"/>
+      <stop offset=".55" stop-color="#05283f"/>
+      <stop offset="1" stop-color="#073553"/>
+    </linearGradient>
+    <radialGradient id="ember" cx="1180" cy="690" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff4a1f" stop-opacity=".5"/>
+      <stop offset=".35" stop-color="#ff4a1f" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ff4a1f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fo" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff3b12"/>
+      <stop offset=".6" stop-color="#ff6a2a"/>
+      <stop offset="1" stop-color="#ffb347"/>
+    </linearGradient>
+    <linearGradient id="fi" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff7a2e"/>
+      <stop offset="1" stop-color="#ffd27a"/>
+    </linearGradient>
+    <linearGradient id="shaft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#74bdea" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#74bdea" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sea)"/>
+
+  <!-- light falling from the surface, kept on the right so the words keep a calm left side -->
+  <polygon points="980,0 1120,0 1010,700 760,700" fill="url(#shaft)"/>
+  <polygon points="1240,0 1340,0 1300,640 1090,640" fill="url(#shaft)"/>
+  <polygon points="1480,0 1560,0 1600,560 1420,560" fill="url(#shaft)"/>
+
+  <!-- far ridge -->
+  <path d="M0 640 C140 600 260 650 400 626 C560 598 640 668 820 640 C980 614 1060 560 1220 596 C1380 632 1480 600 1600 620 L1600 900 L0 900 Z" fill="#052338"/>
+  <!-- mid ridge -->
+  <path d="M0 720 C160 690 300 744 470 716 C640 688 760 748 940 722 C1100 700 1180 668 1340 700 C1460 724 1540 704 1600 712 L1600 900 L0 900 Z" fill="#041a2c"/>
+
+  <!-- glow from the vent -->
+  <circle class="glow" cx="1180" cy="690" r="560" fill="url(#ember)"/>
+
+  <!-- near ridge with the vent -->
+  <path d="M0 800 C180 776 360 820 560 800 C760 780 900 812 1040 790 C1100 780 1130 744 1180 742 C1230 744 1262 782 1330 794 C1460 816 1540 792 1600 800 L1600 900 L0 900 Z" fill="#021120"/>
+  <path d="M1140 790 C1156 772 1168 752 1180 744 C1192 752 1206 772 1224 790 Z" fill="#241006"/>
+
+  <!-- flame, base at the vent -->
+  <g transform="translate(1180 748)">
+    <g class="flame">
+      <path d="M-44 0 C-70 -50 -40 -100 -8 -150 C-6 -120 10 -110 18 -96 C34 -124 30 -160 22 -190 C70 -150 84 -60 44 0 C20 10 -20 10 -44 0 Z" fill="url(#fo)"/>
+      <path d="M-26 0 C-44 -34 -22 -70 -2 -102 C0 -82 10 -74 14 -64 C26 -80 24 -104 20 -122 C46 -92 52 -34 26 0 C12 6 -12 6 -26 0 Z" fill="url(#fi)"/>
+      <path d="M-12 0 C-20 -18 -8 -36 2 -52 C8 -40 16 -32 14 -18 C12 -6 6 2 0 2 C-4 2 -9 2 -12 0 Z" fill="#fff1d6"/>
+    </g>
+  </g>
+
+  <!-- sparks and bubbles above the flame -->
+  <g fill="#ffb347">
+    <circle class="spark" cx="1160" cy="700" r="3"/>
+    <circle class="spark s2" cx="1206" cy="690" r="2.4"/>
+    <circle class="spark s3" cx="1184" cy="706" r="2"/>
+    <circle class="spark s4" cx="1140" cy="712" r="1.8"/>
+    <circle class="spark s5" cx="1230" cy="716" r="2.2"/>
+  </g>
+  <g fill="none" stroke="#74bdea" stroke-opacity=".28" stroke-width="1.5">
+    <circle cx="1090" cy="520" r="6"/><circle cx="1130" cy="440" r="4"/><circle cx="1260" cy="470" r="8"/>
+    <circle cx="1310" cy="360" r="5"/><circle cx="1210" cy="300" r="3"/><circle cx="1420" cy="430" r="6"/>
+  </g>
+  <g fill="#74bdea" fill-opacity=".16">
+    <circle cx="880" cy="320" r="2"/><circle cx="1000" cy="220" r="1.6"/><circle cx="1380" cy="240" r="2"/>
+    <circle cx="1500" cy="330" r="1.6"/><circle cx="780" cy="480" r="1.8"/><circle cx="1540" cy="520" r="2"/>
+  </g>
+</svg>

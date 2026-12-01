@@ -1,0 +1,101 @@
+/* Embyss play screen, ninth layer: by day every coloured box is a pale tint of its own colour, flat, no outline, dark text.
+   The night look is untouched. Loaded last. */
+body.app[data-time="day"] {
+  --d-ink: #18191b;
+  --d-muted: #4a4b4d;
+}
+body.app[data-time="day"] :is(.pc, .sessinfo, .mainbox, .confirm, .act, .item, .bagbtn, .bagsec__head, .gal__nav, .chip2, .list li, .useitem, .opt, .sheet__box, .bag__panel, .btn--secondary, .tabs button) {
+  --ink: var(--d-ink); --muted: var(--d-muted); color: var(--d-ink);
+}
+body.app[data-time="day"] :is(.pc, .sessinfo, .mainbox, .confirm, .act, .item, .bagbtn, .bagsec__head, .gal__nav, .chip2, .list li, .useitem) .ic { color: color-mix(in oklab, var(--c, var(--d-ink)) 62%, #000); }
+
+/* people */
+body.app[data-time="day"] .pc { background: color-mix(in oklab, var(--c-water) 31%, #fff); }
+body.app[data-time="day"] .pc.ready { background: color-mix(in oklab, var(--c-food) 41%, #fff); }
+body.app[data-time="day"] .pc.on, body.app[data-time="day"] button.pc.on:hover { background: color-mix(in oklab, var(--c-gold) 66%, #fff); color: var(--d-ink); }
+body.app[data-time="day"] button.pc:hover { background: color-mix(in oklab, var(--c-water) 45%, #fff); }
+body.app[data-time="day"] .pc .pc__row b, body.app[data-time="day"] .pc .pc__name, body.app[data-time="day"] .pc.on .pc__sel, body.app[data-time="day"] .pc.on .pc__row b { color: var(--d-ink); }
+body.app[data-time="day"] .pc .pc__name small, body.app[data-time="day"] .pc .pc__clock, body.app[data-time="day"] .pc.on .pc__name small, body.app[data-time="day"] .pc.on .pc__clock, body.app[data-time="day"] .pc .pc__row b i { color: var(--d-muted); }
+body.app[data-time="day"] .pc.ready .pc__clock { color: #1f5a1a; }
+body.app[data-time="day"] .pc .bar, body.app[data-time="day"] .pc.on .bar { background: rgba(24, 25, 27, .14); }
+body.app[data-time="day"] .pc .bar > i, body.app[data-time="day"] .pc.on .bar > i { background: var(--c); }
+body.app[data-time="day"] .pc .pc__row .ic, body.app[data-time="day"] .pc.on .pc__row .ic { color: color-mix(in oklab, var(--c-hp) 80%, #000); }
+body.app[data-time="day"] .pc .pc__row:nth-child(2) .ic { color: color-mix(in oklab, var(--c-en) 60%, #000); }
+body.app[data-time="day"] .pc .pc__row:nth-child(3) .ic { color: color-mix(in oklab, var(--c-mo) 60%, #000); }
+
+/* banner, planning box, confirm bar */
+body.app[data-time="day"] .sessinfo.day { background: color-mix(in oklab, var(--c-amber) 49%, #fff); }
+body.app[data-time="day"] .sessinfo small { color: var(--d-muted); }
+body.app[data-time="day"] .sessinfo__ic { background: rgba(24, 25, 27, .1); color: var(--d-ink); }
+body.app[data-time="day"] .mainbox { background: color-mix(in oklab, var(--c-water) 27%, #fff); }
+body.app[data-time="day"] .confirm { background: color-mix(in oklab, var(--c-slate) 33%, #fff); }
+body.app[data-time="day"] .confirm.ready { background: color-mix(in oklab, var(--c-food) 43%, #fff); }
+body.app[data-time="day"] .mainbox .plantools .linkbtn { color: var(--d-muted); }
+body.app[data-time="day"] .mainbox .plantools .linkbtn:hover:not(:disabled) { color: var(--d-ink); }
+body.app[data-time="day"] .mainbox .plantools .linkbtn .ic { color: color-mix(in oklab, var(--c-rest) 60%, #000); }
+body.app[data-time="day"] .sleephint, body.app[data-time="day"] .sleephint .ic { color: var(--d-ink); }
+body.app[data-time="day"] .sleephint.warn, body.app[data-time="day"] .sleephint.warn .ic { color: #a61b16; }
+body.app[data-time="day"] .confirm p .ic { color: color-mix(in oklab, var(--c-food) 55%, #000); }
+
+/* actions and the arrows */
+body.app[data-time="day"] .act, body.app[data-time="day"] .act:disabled { background: color-mix(in oklab, var(--c) 35%, #fff); }
+body.app[data-time="day"] .act:hover:not(:disabled) { background: color-mix(in oklab, var(--c) 57%, #fff); color: var(--d-ink); }
+body.app[data-time="day"] .act:hover:not(:disabled) .ic, body.app[data-time="day"] .act .top .ic { color: color-mix(in oklab, var(--c) 62%, #000); }
+body.app[data-time="day"] .gal__nav { background: color-mix(in oklab, var(--c-water) 41%, #fff); }
+body.app[data-time="day"] .gal__nav:hover { background: color-mix(in oklab, var(--c-water) 63%, #fff); color: var(--d-ink); }
+body.app[data-time="day"] .gal__nav .ic, body.app[data-time="day"] .gal__nav:hover .ic { color: var(--d-ink); }
+
+/* bag */
+body.app[data-time="day"] .bagbtn { background: color-mix(in oklab, var(--c-wood) 43%, #fff); }
+body.app[data-time="day"] .bagbtn:hover, body.app[data-time="day"] .bag.open .bagbtn { background: color-mix(in oklab, var(--c-wood) 63%, #fff); color: var(--d-ink); }
+body.app[data-time="day"] .bagbtn b { color: var(--d-muted); }
+body.app[data-time="day"] .bag__panel { background: #eef1f4; box-shadow: 0 18px 40px -14px rgba(24, 25, 27, .35); }
+body.app[data-time="day"] .bagsec__head { background: color-mix(in oklab, var(--c) 39%, #fff); }
+body.app[data-time="day"] .bagsec__head:hover { background: color-mix(in oklab, var(--c) 59%, #fff); color: var(--d-ink); }
+body.app[data-time="day"] .bagsec__head b { color: var(--d-muted); }
+body.app[data-time="day"] .bagsec__head .chev, body.app[data-time="day"] .bagsec__head:hover .chev { color: var(--d-ink); }
+body.app[data-time="day"] .item { background: color-mix(in oklab, var(--c) 37%, #fff); }
+body.app[data-time="day"] button.item:hover { background: color-mix(in oklab, var(--c) 59%, #fff); color: var(--d-ink); }
+body.app[data-time="day"] .item span { color: var(--d-muted); }
+body.app[data-time="day"] .item b { color: var(--d-ink); }
+body.app[data-time="day"] .usedot, body.app[data-time="day"] .glowdot { background: #ff3b30; }
+
+/* chips, lists, choices, dialogs */
+body.app[data-time="day"] .chip2 { background: color-mix(in oklab, var(--c) 39%, #fff); }
+body.app[data-time="day"] .chip2.need-no { background: #ffb4ae; color: #7a1710; }
+body.app[data-time="day"] .chip2.need-no .ic { color: #7a1710; }
+body.app[data-time="day"] .list li { background: color-mix(in oklab, var(--c, var(--c-slate)) 20%, #fff); }
+body.app[data-time="day"] .useitem { background: color-mix(in oklab, var(--c) 35%, #fff); }
+body.app[data-time="day"] .sheet__box { background: #f4f6f8; }
+body.app[data-time="day"] .sheet__head h2 { color: var(--d-ink); }
+body.app[data-time="day"] .sheet__box .label { color: var(--d-muted); }
+body.app[data-time="day"] .sheet__box .btn--secondary, body.app[data-time="day"] .btn--secondary { background: color-mix(in oklab, var(--c-slate) 41%, #fff); color: var(--d-ink); }
+body.app[data-time="day"] .sheet__box .btn--secondary:hover { background: color-mix(in oklab, var(--c-slate) 59%, #fff); }
+body.app[data-time="day"] .opt { background: color-mix(in oklab, var(--c) 29%, #fff); }
+body.app[data-time="day"] .opt:hover:not(:disabled) { background: color-mix(in oklab, var(--c) 51%, #fff); color: var(--d-ink); }
+body.app[data-time="day"] .opt:not([data-c]) { border-color: rgba(24, 25, 27, .4); }
+body.app[data-time="day"] .event .opt { background: color-mix(in oklab, #fff 55%, transparent); }
+body.app[data-time="day"] .event .opt:hover:not(:disabled) { background: #fff; }
+body.app[data-time="day"] .tabs button { background: color-mix(in oklab, var(--c-slate) 37%, #fff); }
+body.app[data-time="day"] .tabs button[aria-pressed="true"] { background: var(--c-amber); }
+body.app[data-time="day"] .tabs { background: #fff; }
+
+/* the plan bar in the header: pale tints with a soft edge */
+body.app[data-time="day"][data-view="play"] .topplan .seg.job { background: color-mix(in oklab, var(--c) 39%, #fff); border-color: color-mix(in oklab, var(--c) 72%, #fff); color: var(--d-ink); }
+body.app[data-time="day"][data-view="play"] .topplan .seg.job > .ic { color: color-mix(in oklab, var(--c) 62%, #000); }
+body.app[data-time="day"][data-view="play"] .topplan .seg.job:hover:not(:disabled) { background: color-mix(in oklab, var(--c) 57%, #fff); color: var(--d-ink); }
+body.app[data-time="day"][data-view="play"] .topplan .seg.used { background: rgba(24, 25, 27, .1); color: var(--d-muted); }
+
+/* the mode choice and the intro are light too */
+body.app[data-time="day"] :is(.hero2, .intro) { --ink: var(--d-ink); --muted: var(--d-muted); color: var(--d-ink); }
+body.app[data-time="day"] .mode { background: color-mix(in oklab, var(--c) 34%, #fff); }
+body.app[data-time="day"] .mode:hover { background: color-mix(in oklab, var(--c) 58%, #fff); }
+body.app[data-time="day"] .mode .ic { color: color-mix(in oklab, var(--c) 58%, #000); }
+body.app[data-time="day"] .mode .meta, body.app[data-time="day"] .mode:hover .meta { color: var(--d-muted); }
+body.app[data-time="day"] .panel2 { background: #eef1f4; }
+body.app[data-time="day"] .intro .hint, body.app[data-time="day"] .hero2 .lead { color: var(--d-ink); }
+body.app[data-time="day"] .intro .hint { color: var(--d-muted); }
+body.app[data-time="day"] .crew li { color: var(--d-ink); }
+body.app[data-time="day"] .crew li small { color: var(--d-muted); }
+body.app[data-time="day"] .bar { background: rgba(24, 25, 27, .14); }
+body.app[data-time="day"] .resume .label { color: var(--d-muted); }

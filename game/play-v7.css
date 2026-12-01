@@ -1,0 +1,78 @@
+/* Embyss play screen, sixth layer: tuned fills. Deeper buttons and bag cells, an ochre selected card, the planning box in the header colour,
+   a deep red confirm button, the header plan bar as before, the language and menu buttons outlined again. Loaded last. */
+.app {
+  --deep-base: #14151a;
+  --header-fill: color-mix(in oklab, var(--bg) 82%, var(--c-water));
+  --white: #eff0f1;
+  --soft: color-mix(in oklab, #eff0f1 82%, transparent);
+}
+
+/* header: language and menu buttons are outlined, not filled */
+.app .tool { background: none; border: 1px solid var(--line-strong); color: var(--ink); }
+.app .tool:hover { background: none; border-color: var(--action); color: var(--action); }
+
+/* header plan bar: the earlier tinted look with a light edge */
+.app .topplan .seg { border: 1px solid transparent; }
+.app .topplan .seg.job { background: color-mix(in oklab, var(--c) 30%, var(--surface)); border-color: color-mix(in oklab, var(--c) 60%, transparent); }
+.app .topplan .seg.job > .ic { color: var(--c); }
+.app .topplan .seg.job:hover:not(:disabled) { background: color-mix(in oklab, var(--c) 46%, var(--surface)); color: var(--ink); }
+.app .topplan .seg.job:hover:not(:disabled) .ic { color: var(--c); }
+.app .topplan .seg.free { border: 1px dashed color-mix(in oklab, var(--c-slate) 50%, transparent); background: color-mix(in oklab, var(--c-slate) 8%, transparent); color: var(--muted); }
+.app .topplan .seg.used { background: color-mix(in oklab, var(--ink) 12%, var(--surface)); color: var(--muted); }
+
+/* the selected person: dark ochre with light text */
+.app .pc.on, .app button.pc.on:hover { background: #946c12; --ink: var(--white); --muted: var(--soft); color: var(--white); }
+.app .pc.on .ic, .app .pc.on .pc__row b, .app .pc.on .pc__name small, .app .pc.on .pc__clock, .app .pc.on .pc__sel { color: var(--white); }
+.app .pc.on .bar { background: color-mix(in oklab, var(--white) 18%, transparent); }
+.app .pc.on .bar > i { background: var(--c); }
+.app .pc.on .pc__row b i { color: var(--soft); }
+
+/* the planning box takes the header colour */
+.app .mainbox { background: var(--header-fill); }
+.app .confirm { background: color-mix(in oklab, var(--c-slate) 22%, var(--header-fill)); }
+.app .confirm.ready { background: color-mix(in oklab, var(--c-food) 32%, var(--header-fill)); }
+
+/* confirm button: deep red, white text */
+.app .confirm .btn, .app .confirm .btn.btn--primary { background: #a8231c; color: #fff; border-color: transparent; }
+.app .confirm .btn:hover:not([disabled]) { background: #8a1a14; color: #fff; }
+.app .confirm .btn .ic { color: #fff; }
+.app .confirm .btn[disabled] { opacity: .45; }
+.app .btn.glow { --ink: var(--white); color: #fff; }
+
+/* action cards: deep fill, deeper again on hover, light text */
+.app .act, .app .act:disabled { background: color-mix(in oklab, var(--c) 58%, var(--deep-base)); }
+.app .act:hover:not(:disabled) { background: color-mix(in oklab, var(--c) 40%, #000); --ink: var(--white); --muted: var(--soft); color: var(--white); }
+.app .act:hover:not(:disabled) .ic, .app .act .top .ic { color: var(--white); }
+.app .gal__nav { background: color-mix(in oklab, var(--c-water) 58%, var(--deep-base)); }
+.app .gal__nav:hover { background: color-mix(in oklab, var(--c-water) 40%, #000); --ink: var(--white); color: var(--white); }
+.app .gal__nav:hover .ic { color: var(--white); }
+
+/* bag button and cells: much deeper */
+.app .bagbtn { background: color-mix(in oklab, var(--c-wood) 55%, var(--deep-base)); }
+.app .bagbtn:hover { background: color-mix(in oklab, var(--c-wood) 38%, #000); --ink: var(--white); --muted: var(--soft); color: var(--white); }
+.app .bagbtn:hover .ic, .app .bagbtn > .ic { color: var(--white); }
+.app .item { background: color-mix(in oklab, var(--c) 58%, var(--deep-base)); }
+.app button.item:hover { background: color-mix(in oklab, var(--c) 40%, #000); --ink: var(--white); --muted: var(--soft); color: var(--white); }
+.app button.item:hover .ic, .app .item .ic { color: var(--white); }
+.app .item span { color: var(--soft); }
+.app .usedot { background: var(--white); }
+.app .confirm { flex-wrap: nowrap; }
+.app .confirm p { flex: 1 1 0; min-width: 0; }
+.app .confirm .btn { flex: none; }
+@media (max-width: 639px) { .app .confirm { flex-wrap: wrap; } .app .confirm p { flex: 1 1 100%; } }
+
+/* choice boxes (sleep length, event options, who to use an item on) keep an outline of their own */
+.app .opt, .app .opt[data-c="hp"]:not(:disabled) { border: 1.5px solid color-mix(in oklab, var(--c) 85%, #fff 0%); }
+.app .opt[data-c="night"] { border-color: var(--c-night); }
+.app .opt:not([data-c]) { border-color: color-mix(in oklab, var(--ink) 45%, transparent); }
+.app .event .opt, .app .event .opt:not([data-c]) { border-color: color-mix(in oklab, #18191b 60%, transparent); }
+.app .event .opt[data-c="hp"]:not(:disabled) { border-color: #a8231c; }
+.app .event .opt:hover:not(:disabled) { border-color: #18191b; }
+.app .opt:hover:not(:disabled) { border-color: var(--c, var(--c-amber)); }
+
+/* event heading a step above the body text */
+.app .event > p.label { font: 500 17px/1.3 var(--font-text); color: #18191b; }
+.app .event h2 { font-size: 19px; line-height: 1.25; }
+.app .event > p.label, .app .event h2 { color: #7a1710; text-transform: uppercase; letter-spacing: .04em; font-weight: 600; }
+.app .event > p.label { font-size: 15px; }
+.app .event h2 { font-size: 17px; }

@@ -1,0 +1,9 @@
+/* Embyss play screen: the log plays line by line, with a bar that fills the current line. Loaded last. */
+.feed li.playing { position: relative; padding-bottom: var(--s-3); }
+.feed li .prog { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 2px; background: color-mix(in oklab, var(--ink) 14%, transparent); overflow: clip; }
+.feed li .prog > i { display: block; height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); background: var(--c-amber); animation-name: fillbar; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes fillbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .feed li .prog > i { animation-timing-function: steps(10, end); } }
+.app .mainbox.running { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.app .mainbox.running p { margin: 0; display: flex; align-items: center; gap: var(--s-3); font-size: 14px; }
+.app .mainbox.running .linkbtn { flex: none; color: var(--ink); }

@@ -1,0 +1,108 @@
+/* Embyss play screen, fourth layer: the plan lives in the header, log above, a compact plan box below, a one-row action gallery,
+   a collapsible bag with the group facts under it. Loaded last. */
+:root { --nav: 84px; }
+.topbar { height: var(--nav); gap: var(--s-4); }
+.topbar__state { flex: 0 1 auto; gap: var(--s-4); }
+.topbar__state .chip .hrsrange { color: var(--muted); font: 500 12px/1 var(--font-mono); margin-left: 4px; }
+.topplan { flex: 1 1 360px; min-width: 0; display: flex; align-items: center; gap: var(--s-3); }
+.topplan__who { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.topplan__who b { color: var(--ink); font-weight: 500; }
+.topplan .plan { flex: 1; min-width: 0; gap: 3px; }
+.topplan .plan__bar { gap: 3px; }
+.topplan .seg { min-height: 44px; padding: 3px 4px; gap: 1px; font-size: 11px; border-radius: 8px; }
+.topplan .seg small { font-size: 10px; }
+.topplan .seg > .ic { width: 14px; height: 14px; }
+.topplan .plan__ticks { font-size: 10px; }
+.topplan .seg.job .x { display: none; }
+@media (max-width: 1350px) { .topbar__state .hide-m { display: none; } }
+
+/* centre: the log first, then the box for planning (or the event) */
+.center { gap: var(--s-4); overflow: hidden; }
+.feedbox { flex: none; height: min(340px, 44svh); min-height: 160px; }
+.feedbox .feed { flex: 1 1 0; min-height: 0; max-height: none; overflow-y: auto; overflow-x: hidden; gap: var(--s-2); }
+.feed, .feed p, .feed li.k-sys p, .feed li:first-child p { font-size: 13.5px; line-height: 1.4; }
+.feed li { padding-top: var(--s-2); gap: 3px; }
+.feed .when { font-size: 11px; }
+.feed .delta { font-size: 12px; }
+.feed li.k-evt { padding: var(--s-2) var(--s-3); }
+.feedbox .label { font-size: 12px; }
+
+.mainbox, .event { flex: none; display: grid; gap: var(--s-3); padding: var(--s-4); border-radius: var(--r-lg); }
+.mainbox { background: linear-gradient(160deg, color-mix(in oklab, var(--c-water) 12%, var(--surface)), color-mix(in oklab, var(--c-mo) 6%, var(--surface))); border: 1px solid color-mix(in oklab, var(--c-water) 30%, var(--line)); }
+.event { gap: var(--s-3); }
+.event h2 { font-size: 15px; line-height: 1.3; }
+.event p, .event p.label { font-size: 14px; line-height: 1.45; }
+.event p.label { font-size: 12px; }
+.event .opts { gap: var(--s-2); }
+.opt { min-height: 44px; padding: var(--s-2) var(--s-4); }
+.opt b { font-size: 14px; }
+.opt small { font-size: 12px; }
+.mainbox .plantools .linkbtn { min-height: 30px; font-size: 13px; }
+.mainbox .plantools { gap: var(--s-1) var(--s-4); }
+.mainbox .confirm { padding: var(--s-3) var(--s-4); border-radius: var(--r-md); }
+.mainbox .confirm p { font-size: 13px; }
+.mainbox .tut { padding: var(--s-3) var(--s-4); }
+.mainbox .tut p { font-size: 13.5px; line-height: 1.45; }
+.mainbox .sleephint { font-size: 12px; }
+
+/* the actions as a one-row gallery with arrows */
+.gallery { display: grid; grid-template-columns: 36px minmax(0, 1fr) 36px; gap: var(--s-2); align-items: stretch; }
+.gallery__track { display: flex; gap: var(--s-3); overflow-x: auto; scroll-snap-type: x proximity; scroll-behavior: smooth; padding-block: 4px; scrollbar-width: none; }
+.gallery__track::-webkit-scrollbar { display: none; }
+.gallery__track .act { flex: 0 0 168px; min-height: 88px; padding: var(--s-3); scroll-snap-align: start; }
+.gallery__track .act small { font-size: 12px; }
+.gal__nav { display: grid; place-items: center; border: 1px solid color-mix(in oklab, var(--c-water) 40%, var(--line-strong)); background: color-mix(in oklab, var(--c-water) 12%, var(--surface)); border-radius: var(--r-md); cursor: pointer; color: var(--ink); transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.gal__nav:hover { background: color-mix(in oklab, var(--c-water) 28%, var(--surface)); border-color: var(--c-water); }
+.gal__nav:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+
+/* the bag as a button that opens and closes */
+.bag { gap: var(--s-3); }
+.bagbtn { display: flex; align-items: center; gap: var(--s-3); width: 100%; padding: var(--s-3) var(--s-4); border: 1px solid color-mix(in oklab, var(--c-wood) 45%, var(--line-strong)); border-radius: var(--r-md); background: linear-gradient(100deg, color-mix(in oklab, var(--c-wood) 20%, var(--surface)), color-mix(in oklab, var(--c-amber) 8%, var(--surface))); cursor: pointer; font-weight: 500; text-align: left; transition: border-color var(--dur) var(--ease); }
+.bagbtn:hover { border-color: var(--c-amber); }
+.bagbtn:focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+.bagbtn > .ic { color: var(--c-wood); }
+.bagbtn span { flex: 1; }
+.bagbtn b { font: 500 13px/1 var(--font-mono); color: var(--muted); }
+.bagbtn .chev { display: inline-grid; transition: transform var(--dur) var(--ease); }
+.bagbtn .chev.open { transform: rotate(90deg); }
+#bagbody[hidden] { display: none; }
+
+@media (max-width: 1100px) {
+  :root { --nav: auto; }
+  .topbar { height: auto; min-height: 64px; flex-wrap: wrap; padding-block: var(--s-3); row-gap: var(--s-2); }
+  .topplan { order: 5; flex: 1 1 100%; }
+  .center { overflow: visible; }
+  .feedbox .feed { flex: none; max-height: 260px; }
+  .gallery__track .act { flex-basis: 152px; }
+}
+.feed li.k-evt { margin-inline: 0; }
+@media (max-width: 1100px) { .feedbox { height: auto; } }
+@media (max-width: 639px) { .topbar { flex-wrap: wrap; } .topbar__state { flex: 1 1 0; overflow: hidden; } .topbar__state .chip { font-size: 13px; } .topplan__who { display: none; } .topplan .seg { min-height: 48px; } }
+
+/* short screens: the log gives way so the plan box is always whole; the centre scrolls as a last resort */
+.center { overflow-y: auto; overflow-x: hidden; }
+.feedbox { flex: 1 1 340px; height: auto; min-height: 96px; max-height: 340px; }
+.mainbox, .event { flex: 0 0 auto; }
+@media (max-width: 1100px) { .feedbox { flex: none; max-height: none; } }
+/* round gallery arrows */
+.gallery { grid-template-columns: 36px minmax(0, 1fr) 36px; align-items: center; }
+.gal__nav { width: 36px; height: 36px; border-radius: 50%; padding: 0; }
+
+/* day and time above the people; the header chips are spread evenly */
+.topbar__state { flex: 0 1 440px; justify-content: space-between; gap: var(--s-6); }
+.topbar__state .chip { font-size: 14px; }
+.sessinfo { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-3) var(--s-4); border-radius: var(--r-lg); border: 1px solid transparent; }
+.sessinfo b { display: block; font: 500 var(--t-body)/1.25 var(--font-text); }
+.sessinfo small { color: color-mix(in oklab, var(--ink) 72%, transparent); font: 500 13px/1.3 var(--font-mono); }
+.sessinfo__ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex: none; }
+.sessinfo.day { background: linear-gradient(100deg, color-mix(in oklab, var(--c-amber) 32%, var(--surface)), color-mix(in oklab, var(--c-gold) 12%, var(--surface))); border-color: color-mix(in oklab, var(--c-amber) 55%, transparent); }
+.sessinfo.day .sessinfo__ic { background: color-mix(in oklab, var(--c-amber) 35%, transparent); color: var(--c-gold); }
+.sessinfo.night { background: linear-gradient(100deg, color-mix(in oklab, var(--c-night) 30%, var(--surface)), color-mix(in oklab, #5b4fd1 16%, var(--surface))); border-color: color-mix(in oklab, var(--c-night) 55%, transparent); }
+.sessinfo.night .sessinfo__ic { background: color-mix(in oklab, var(--c-night) 30%, transparent); color: #cfe0ff; }
+.sessinfo--m { display: none; }
+@media (max-width: 1100px) { .sessinfo--m { display: flex; } .topbar__state { flex: 1 1 0; } }
+
+/* logo, mode, place and weather in one row with the same gap between each */
+.topbar { gap: var(--s-7); }
+.topbar__state { flex: 0 1 auto; justify-content: flex-start; gap: var(--s-7); }
+@media (max-width: 1100px) { .topbar { gap: var(--s-5); } .topbar__state { flex: 1 1 0; gap: var(--s-5); } }

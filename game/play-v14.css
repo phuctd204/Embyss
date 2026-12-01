@@ -1,0 +1,30 @@
+/* Embyss play screen: the history box on the mode choice. Loaded last. */
+.hist { display: grid; gap: var(--s-5); padding: var(--s-5); border-radius: var(--r-lg); background: color-mix(in oklab, var(--ink) 11%, var(--bg)); }
+.hist__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
+.hist__head h2 { margin: 0; font: var(--display-weight) var(--t-h3)/1.15 var(--font-display); letter-spacing: -0.02em; }
+.hist__head small { color: var(--muted); font-size: 12px; }
+.hist .label { margin-bottom: var(--s-3); }
+.hist__bests > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.hist__best { display: grid; gap: 2px; padding: var(--s-4); border-radius: var(--r-md); background: color-mix(in oklab, var(--c) 34%, var(--bg)); min-width: 0; }
+.hist__label { font-size: 12px; color: var(--muted); }
+.hist__best b { font: 500 var(--t-h3)/1.1 var(--font-display); letter-spacing: -0.02em; }
+.hist__best b.none { font: 400 var(--t-body)/1.4 var(--font-text); color: var(--muted); }
+.hist__best small { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.hist__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.hist__row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; padding: var(--s-3) var(--s-4); border-radius: var(--r-md); background: color-mix(in oklab, var(--ink) 8%, var(--bg)); }
+.hist__row.win > .ic { color: var(--c-food); }
+.hist__row.dead > .ic { color: var(--c-hp); }
+.hist__row b { font-weight: 500; }
+.hist__row small { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.hist__row .hist__why { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.hist__res { text-align: right; font-size: 13px; white-space: nowrap; }
+.hist__res b { font: 500 var(--t-body)/1 var(--font-mono); }
+.hist__res em { display: block; font-style: normal; font-size: 12px; color: var(--muted); }
+@media (max-width: 639px) { .hist__bests > div { grid-template-columns: minmax(0, 1fr); } }
+
+/* by day (the mode choice is light) */
+body.app[data-time="day"] .hist { background: #eef1f4; }
+body.app[data-time="day"] .hist__best { background: color-mix(in oklab, var(--c) 30%, #fff); }
+body.app[data-time="day"] .hist__row { background: #fff; }
+body.app[data-time="day"] .hist__row.win > .ic { color: #1f6b1a; }
+body.app[data-time="day"] .hist__row.dead > .ic { color: #a61b16; }

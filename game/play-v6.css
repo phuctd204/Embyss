@@ -1,0 +1,114 @@
+/* Embyss play screen, fifth layer: boxes have no outline and no gradient. Each box is one flat fill, the colour its outline used to have.
+   Where that fill is bright the text goes dark (the local --ink is switched), elsewhere muted text is lifted so it stays readable.
+   Loaded last. */
+.app {
+  --dark: #18191b;
+  --dark-muted: color-mix(in oklab, #18191b 72%, transparent);
+  --solid-line: color-mix(in oklab, var(--ink) 11%, var(--bg));
+  --solid-line-strong: color-mix(in oklab, var(--ink) 20%, var(--bg));
+  --soft: color-mix(in oklab, var(--ink) 82%, transparent);
+}
+
+/* a bright fill: dark text, dark icons, darker bars */
+.app .pc.on, .app .event, .app .tut, .app .act:hover:not(:disabled), .app .opt:hover:not(:disabled), .app .mode:hover,
+.app button.item:hover, .app .bagbtn:hover, .app .gal__nav:hover, .app .chip2.need-no, .app .seg.job:hover:not(:disabled), .app .btn.glow {
+  --ink: var(--dark); --muted: var(--dark-muted); color: var(--dark);
+}
+.app .pc.on .ic, .app .event .ic, .app .tut .ic, .app .act:hover .ic, .app .mode:hover .ic, .app button.item:hover .ic, .app .bagbtn:hover .ic, .app .gal__nav:hover .ic, .app .chip2.need-no .ic, .app .seg.job:hover .ic { color: var(--dark); }
+.app .pc.on .bar { background: color-mix(in oklab, #18191b 18%, transparent); }
+.app .pc.on .bar > i { background: color-mix(in oklab, var(--c) 55%, #000); }
+.app .pc.on .pc__row b, .app .pc.on .pc__name small, .app .pc.on .pc__clock { color: var(--dark); }
+.app .pc.on .pc__sel { color: var(--dark); }
+
+/* people */
+.app .pc { border-color: transparent; background: color-mix(in oklab, var(--c-water) 22%, var(--line)); --muted: var(--soft); }
+.app .pc.ready { background: color-mix(in oklab, var(--c-food) 55%, var(--line)); }
+.app .pc.on { background: var(--c-gold); }
+.app button.pc:hover { background: color-mix(in oklab, var(--c-water) 40%, var(--line-strong)); }
+.app button.pc.on:hover { background: var(--c-gold); }
+.app .pc__clock, .app .pc__clock.ok, .app .pc__name small { color: var(--soft); }
+.app .pc.ready .ic { color: var(--ink); }
+
+/* session banners */
+.app .sessinfo, .app .sess { border-color: transparent; }
+.app .sessinfo.day, .app .sess.day { background: color-mix(in oklab, var(--c-amber) 55%, transparent); }
+.app .sessinfo.night, .app .sess.night { background: color-mix(in oklab, var(--c-night) 55%, transparent); }
+.app .sessinfo__ic, .app .sess__ic { background: color-mix(in oklab, #000 22%, transparent); color: var(--ink); }
+.app .sessinfo.day .sessinfo__ic, .app .sessinfo.night .sessinfo__ic { background: color-mix(in oklab, #000 22%, transparent); color: var(--ink); }
+.app .sessinfo small, .app .sess small { color: var(--soft); }
+
+/* planning box, confirm bar, guide, event */
+.app .mainbox { border-color: transparent; background: color-mix(in oklab, var(--c-water) 30%, var(--line)); --muted: var(--soft); }
+.app .confirm { border-color: transparent; background: color-mix(in oklab, var(--c-slate) 35%, transparent); }
+.app .confirm.ready { background: color-mix(in oklab, var(--c-food) 55%, transparent); }
+.app .confirm p .ic, .app .confirm.ready p .ic { color: var(--ink); }
+.app .tut { border-color: transparent; background: var(--c-amber); }
+.app .tut p.label, .app .tut .linkbtn { color: var(--dark); }
+.app .tut .linkbtn { text-decoration-color: var(--dark); }
+.app .event { border-color: transparent; background: var(--c-amber); }
+.app .event .label, .app .event h2 { color: var(--dark); }
+.app .mainbox .plantools .linkbtn { color: var(--soft); }
+.app .mainbox .plantools .linkbtn:hover:not(:disabled) { color: var(--ink); }
+.app .mainbox .plantools .linkbtn .ic { color: var(--ink); }
+.app .sleephint, .app .sleephint .ic { color: var(--ink); }
+.app .sleephint.warn, .app .sleephint.warn .ic { color: color-mix(in oklab, var(--c-hp) 60%, #fff); }
+
+/* actions and options */
+.app .act { border-color: transparent; background: color-mix(in oklab, var(--c) 40%, var(--line-strong)); --muted: var(--soft); }
+.app .act .top .ic { color: var(--ink); }
+.app .act:hover:not(:disabled) { background: var(--c); }
+.app .act:disabled { background: color-mix(in oklab, var(--c) 40%, var(--line-strong)); }
+.app .opt { border-color: transparent; border-left-width: 1px; background: var(--solid-line-strong); --muted: var(--soft); }
+.app .event .opt { background: color-mix(in oklab, #fff 38%, transparent); --muted: var(--dark-muted); }
+.app .opt[data-c="hp"]:not(:disabled) { border-left-color: transparent; background: color-mix(in oklab, var(--c-hp) 55%, var(--solid-line-strong)); }
+.app .event .opt[data-c="hp"]:not(:disabled) { background: color-mix(in oklab, var(--c-hp) 55%, transparent); }
+.app .opt:hover:not(:disabled) { background: var(--c, var(--c-amber)); }
+.app .event .opt:hover:not(:disabled) { background: color-mix(in oklab, #fff 70%, transparent); }
+.app .opt .tagrisk { color: inherit; font-weight: 500; }
+.app .opt[data-c="hp"] .tagrisk { color: inherit; }
+
+/* items, bag button, gallery arrows, chips */
+.app .item { border-color: transparent; background: color-mix(in oklab, var(--c) 30%, var(--line)); --muted: var(--soft); }
+.app .item .ic { color: var(--ink); }
+.app button.item:hover { background: var(--c); }
+.app .usedot { background: var(--ink); }
+.app .bagbtn { border-color: transparent; background: color-mix(in oklab, var(--c-wood) 45%, var(--line-strong)); --muted: var(--soft); }
+.app .bagbtn:hover { background: var(--c-amber); }
+.app .bagbtn > .ic { color: var(--ink); }
+.app .gal__nav { border-color: transparent; background: color-mix(in oklab, var(--c-water) 40%, var(--line-strong)); color: var(--ink); }
+.app .gal__nav:hover { background: var(--c-water); }
+.app .chip2 { border-color: transparent; background: color-mix(in oklab, var(--c) 40%, var(--line-strong)); }
+.app .chip2 .ic { color: var(--ink); }
+.app .chip2.need-no { background: var(--c-hp); color: var(--dark); }
+
+/* plan segments */
+.app .seg { border-color: transparent; }
+.app .seg.job { background: color-mix(in oklab, var(--c) 60%, transparent); }
+.app .seg.job > .ic { color: var(--ink); }
+.app .seg.job:hover:not(:disabled) { background: var(--c); }
+.app .seg.free { border: 0; background: color-mix(in oklab, var(--c-slate) 50%, transparent); color: var(--soft); }
+.app .seg.used { background: var(--solid-line-strong); }
+
+/* sheets, lists, panels, start screen cards */
+.app .sheet__box { border-color: transparent; background: var(--solid-line-strong); --muted: var(--soft); }
+.app .list li { border-color: transparent; background: color-mix(in oklab, var(--c, var(--c-slate)) 30%, var(--line)); --muted: var(--soft); }
+.app .list li .ic { color: var(--ink); }
+.app .list li.locked { opacity: .6; }
+.app .useitem { border-color: transparent; background: color-mix(in oklab, var(--c) 40%, var(--line)); --muted: var(--soft); }
+.app .useitem .ic { color: var(--ink); }
+.app .panel2 { border-color: transparent; background: var(--solid-line); }
+.app .mode { border-color: transparent; background: var(--solid-line); }
+.app .mode:hover { background: var(--c); transform: translateY(-2px); }
+.app .mode .meta { color: var(--muted); }
+.app .mode:hover .meta { color: var(--dark-muted); }
+.app .resume .label { color: var(--soft); }
+
+/* header and bottom-tab buttons: the same flat look */
+.app .tool { border-color: transparent; background: var(--solid-line-strong); }
+.app .tool:hover { background: var(--c-amber); color: var(--dark); }
+.app .tabs button { border-color: transparent; background: var(--solid-line-strong); }
+.app .tabs button[aria-pressed="true"] { background: var(--c-amber); color: var(--dark); }
+.app .btn--secondary { border-color: transparent; background: var(--solid-line-strong); color: var(--ink); }
+.app .btn--secondary:hover { background: color-mix(in oklab, var(--ink) 30%, var(--bg)); }
+.app .sheet__box .btn--secondary { background: color-mix(in oklab, var(--ink) 34%, var(--bg)); }
+.app .sheet__box .btn--secondary:hover { background: color-mix(in oklab, var(--ink) 46%, var(--bg)); }

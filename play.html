@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi" data-type="software" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Embyss</title>
+<meta name="description" content="Chơi Embyss trên trình duyệt: hoàn cảnh ngẫu nhiên, nhóm người sống sót, vật dụng và những sự kiện không lặp lại.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#18191b">
+<meta name="robots" content="noindex">
+<meta name="site-kind" content="gaming">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..600&family=Onest:wght@400..600&family=JetBrains+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  /* the landing's palette graphite-safety-orange and type pairing anybody, so the game and the page are one system */
+  --p-bg: #18191b; --p-surface: #222427; --p-ink: #eff0f1; --p-muted: #9c9ea3;
+  --p-accent: #ff4a1f; --p-accent-ink: #18191b; --p-action: #ff4a1f; --p-action-ink: #18191b;
+  --p-inv-bg: #eff0f1; --p-inv-surface: #dedfe0; --p-inv-ink: #18191b; --p-inv-muted: #5b5c5e;
+  --p-inv-accent: #18191b; --p-inv-accent-ink: #eff0f1; --p-inv-action: #18191b; --p-inv-action-ink: #eff0f1;
+  --font-display: "Anybody", system-ui, sans-serif;
+  --font-text: "Onest", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 400; --display-tracking: -0.02em; --display-stretch: 115%;
+}
+</style>
+<link rel="stylesheet" href="game/play.css">
+<link rel="stylesheet" href="game/play-ui.css">
+<link rel="stylesheet" href="game/play-v4.css">
+<link rel="stylesheet" href="game/play-v5.css">
+<link rel="stylesheet" href="game/play-v6.css">
+<link rel="stylesheet" href="game/play-v7.css">
+<link rel="stylesheet" href="game/play-v8.css">
+<link rel="stylesheet" href="game/play-v9.css">
+<link rel="stylesheet" href="game/play-v10.css">
+<link rel="stylesheet" href="game/play-v11.css">
+<link rel="stylesheet" href="game/play-v12.css">
+<link rel="stylesheet" href="game/play-v13.css">
+<link rel="stylesheet" href="game/play-v14.css">
+<link rel="stylesheet" href="game/logo.css">
+</head>
+<body class="app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="emb-fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff2f0f"/><stop offset=".5" stop-color="#ff6a2a"/><stop offset="1" stop-color="#ffc24d"/></linearGradient><g id="emb-fs"><path d="M23 12C23 6 19 4 15 4C9 4 6 8 6 12C6 18 13 20 17 23C22 26 24.500 29 24.500 33C24.500 38 20 40.500 15 40.500C10 40.500 6 37.500 6 32" fill="none" stroke="url(#emb-fg)" stroke-width="7" stroke-linecap="round"/><path d="M19 11C18 5 23.500 3 23 -5C29 -1 32 7 28.500 13C26.500 16 20.500 15 19 11Z" fill="#ffc24d"/><path d="M23 12C23 6 19 4 15 4C9 4 6 8 6 12C6 18 13 20 17 23C22 26 24.500 29 24.500 33C24.500 38 20 40.500 15 40.500C10 40.500 6 37.500 6 32" fill="none" stroke="#fff1d6" stroke-opacity=".5" stroke-width="1.700" stroke-linecap="round"/></g></defs></svg>
+<a class="skip-link" href="#app" data-en="Skip to the game">Chuyển tới trò chơi</a>
+<header class="topbar">
+  <a class="topbar__logo" href="index.html" aria-label="Embyss, về trang chủ" data-en-aria="Embyss, back to the home page">Emby<svg class="logo__s" viewBox="0 -6 32 50" aria-hidden="true" focusable="false"><use href="#emb-fs"/></svg><svg class="logo__s" viewBox="0 -6 32 50" aria-hidden="true" focusable="false"><use href="#emb-fs"/></svg></a>
+  <div class="topbar__state" id="topstate" aria-live="polite"></div>
+  <div class="topplan" id="topplan"></div>
+  <div class="topbar__tools">
+    <button class="tool" type="button" id="btn-lang" data-lang-toggle aria-label="Switch to English">EN</button>
+    <button class="tool" type="button" id="btn-menu" aria-haspopup="dialog" aria-label="Menu ván chơi" data-en-aria="Run menu"><svg class="ic ic-svg ic-20" aria-hidden="true"><use href="assets/icons/sprite.svg#menu"/></svg></button>
+  </div>
+</header>
+<main id="app" class="stage" tabindex="-1"></main>
+<div id="sheet" class="sheet" hidden></div>
+<script src="game/lang.js"></script>
+<script src="game/data/core.js"></script>
+<script src="game/data/items-extra.js"></script>
+<script src="game/data/scenarios.js"></script>
+<script src="game/data/events-world.js"></script>
+<script src="game/data/events-people.js"></script>
+<script src="game/data/events-chains-endless.js"></script>
+<script src="game/data/items-learn.js"></script>
+<script src="game/data/items-use.js"></script>
+<script src="game/engine.js"></script>
+<script src="game/play.js"></script>
+</body>
+</html>
