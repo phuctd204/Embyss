@@ -1,0 +1,6 @@
+/* Embyss play screen on phones and tablets: the Plan / Group / Items bar is a footer at the end of the page, scrolling with it like the header. Loaded last. */
+@media (max-width: 1100px) {
+  .stage { flex: 0 0 auto; min-height: 0; }
+  .play { flex: 0 0 auto; min-height: 0; }
+  .tabs { position: static; margin-top: var(--s-6); padding-bottom: var(--s-4); }
+}
