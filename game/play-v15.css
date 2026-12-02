@@ -1,8 +1,11 @@
-/* Embyss play screen on phones and tablets: the Plan / Group / Items bar is a footer at the end of the page, scrolling with it like the header. Loaded last. */
+/* Embyss play screen on phones and tablets: the Plan / Group / Items bar is pinned to the bottom of the screen like the header is pinned to the top. Loaded last. */
 @media (max-width: 1100px) {
+  html, body.app { height: auto; }
   .stage { flex: 0 0 auto; min-height: 0; }
   .play { flex: 0 0 auto; min-height: 0; }
-  .tabs { position: static; margin-top: var(--s-6); padding-bottom: var(--s-4); }
+  /* the Plan / Group / Items bar is pinned to the bottom of the screen, like the header is pinned to the top */
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; margin: 0; padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom, 0px)); background: var(--bg); border-top: 1px solid var(--line); }
+  body.app[data-view="play"] { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
 }
 /* the header keeps its full height whatever the page below it needs */
 .topbar { flex: 0 0 auto; }
