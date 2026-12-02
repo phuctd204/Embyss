@@ -127,3 +127,12 @@ main > .hero--film { height: auto; min-height: 100svh; padding-bottom: clamp(32p
 main > .hero--film { display: flex; flex-direction: column; }
 main > .hero--film > .wrap { height: auto; flex: 1 1 auto; display: flex; flex-direction: column; }
 main > .hero--film .hero__in { flex: 1 1 auto; }
+
+/* on a desktop the page is drawn at 90%, as if the browser were zoomed out a notch. Zoom shrinks vh too,
+   so every full-screen section is stretched by 1/0.9 to stay one screen tall. Phones and tablets are untouched. */
+@media (min-width: 1024px) {
+  html { zoom: 0.9; }
+  main > :is(section, .section), footer.closing { height: calc(var(--h, 1) * 100svh / 0.9); }
+  main > section.section:not(.statement), footer.closing { height: auto; min-height: calc(100svh / 0.9); }
+  main > .hero--film { height: auto; min-height: calc(100svh / 0.9); }
+}
