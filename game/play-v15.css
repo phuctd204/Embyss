@@ -4,3 +4,5 @@
   .play { flex: 0 0 auto; min-height: 0; }
   .tabs { position: static; margin-top: var(--s-6); padding-bottom: var(--s-4); }
 }
+/* the header keeps its full height whatever the page below it needs */
+.topbar { flex: 0 0 auto; }
