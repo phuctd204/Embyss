@@ -28,6 +28,7 @@
   var hrs = function (b) { return (b * 2) + ' ' + L(S.hrs); };
 
   var S = {
+    musicT: { vi: 'Nhạc nền', en: 'Music' }, musicOn: { vi: 'Bật nhạc', en: 'Music on' }, musicOff: { vi: 'Tắt nhạc', en: 'Music off' }, volume: { vi: 'Âm lượng', en: 'Volume' }, nowPlaying: { vi: 'Đang phát theo địa điểm', en: 'Playing for the place' }, musicIdle: { vi: 'Nhạc sẽ phát khi bạn vào một ván.', en: 'Music plays once you are in a run.' }, musicBlocked: { vi: 'Trình duyệt chặn tự phát: bấm vào trang một lần để nghe nhạc.', en: 'The browser blocked autoplay: click the page once to hear the music.' },
     histTitle: { vi: 'Lịch sử ván chơi', en: 'Run history' }, bestTitle: { vi: 'Thành tích tốt nhất', en: 'Best runs' }, recentTitle: { vi: 'Gần đây', en: 'Recent' },
     bestClassic: { vi: 'Classic, được cứu sớm nhất', en: 'Classic, rescued soonest' }, bestEndless: { vi: 'Endless, sống lâu nhất', en: 'Endless, longest survived' },
     noBest: { vi: 'Chưa có', en: 'None yet' }, noHist: { vi: 'Chưa có ván nào kết thúc. Ván bỏ giữa chừng không được ghi lại.', en: 'No finished run yet. A run you abandon is not recorded.' },
@@ -133,6 +134,41 @@
     if (fresh.length) { if (!playing) frozen = before; startPlayback(fresh); }
     return r;
   }
+  /* ---------- background music: one looping track for each place, set from the menu ---------- */
+  var MUSIC_KEY = 'embyss.music.v1', TRACK = { island: 'island', desert: 'desert', jungle: 'jungle', snow: 'snow', ruins: 'ruins', swamp: 'swamp', canyon: 'canyon', cave: 'cave' };
+  var music = (function () { try { var o = JSON.parse(localStorage.getItem(MUSIC_KEY) || '{}'); return { on: o.on !== false, vol: typeof o.vol === 'number' ? Math.max(0, Math.min(1, o.vol)) : 0.5 }; } catch (e) { return { on: true, vol: 0.5 }; } })();
+  var audio = null, audioFor = null, blocked = false, fadeT = null;
+  function saveMusic() { try { localStorage.setItem(MUSIC_KEY, JSON.stringify(music)); } catch (e) {} }
+  function wantedTrack() { return (st && (view === 'intro' || view === 'play' || view === 'end') && TRACK[st.locId]) || null; }
+  function fadeTo(target, ms, done) {
+    clearInterval(fadeT); if (!audio) { if (done) done(); return; }
+    var from = audio.volume, steps = Math.max(1, Math.round(ms / 50)), i = 0;
+    fadeT = setInterval(function () { i++; audio.volume = Math.max(0, Math.min(1, from + (target - from) * i / steps)); if (i >= steps) { clearInterval(fadeT); if (done) done(); } }, 50);
+  }
+  function playAudio() {
+    if (!audio) return;
+    var p = audio.play(); blocked = false;
+    if (p && p.catch) p.catch(function () { blocked = true; });
+  }
+  function syncMusic() {
+    var want = music.on ? wantedTrack() : null;
+    if (!want) { if (audio && !audio.paused) fadeTo(0, 500, function () { audio.pause(); }); audioFor = null; return; }
+    if (audioFor === want && audio) { if (audio.paused) { audio.volume = music.vol; playAudio(); } return; }
+    var begin = function () {
+      if (!audio) { audio = new Audio(); audio.loop = true; audio.preload = 'none'; }
+      audioFor = want; audio.src = 'assets/music/' + TRACK[st.locId] + '.mp3'; audio.volume = 0; playAudio(); fadeTo(music.vol, 900);
+    };
+    if (audio && !audio.paused) fadeTo(0, 400, begin); else begin();
+  }
+  /* a browser only lets sound start after a click: the first click anywhere starts the track that was blocked */
+  document.addEventListener('pointerdown', function () { if (blocked && audio && music.on) { audio.volume = music.vol; playAudio(); } }, true);
+  document.addEventListener('input', function (e) {
+    var r = e.target && e.target.closest && e.target.closest('[data-vol]'); if (!r) return;
+    music.vol = Math.max(0, Math.min(1, parseInt(r.value, 10) / 100)); saveMusic();
+    if (audio) { clearInterval(fadeT); audio.volume = music.vol; }
+    var o = document.getElementById('volout'); if (o) o.textContent = Math.round(music.vol * 100) + '%';
+  });
+
   var st = null, view = 'start', tab = 'act', sel = 'you', lastEnd = null, lastFocus = null, invOpen = true, galLeft = 0;
   var topplan = document.getElementById('topplan');
 
@@ -435,6 +471,7 @@
   }
   function render() {
     document.body.dataset.view = view;
+    syncMusic();
     document.body.dataset.time = (view === 'start' || view === 'intro' || (view === 'play' && st && vSess() === 0)) ? 'day' : 'night';
     var a = document.activeElement;
     lastFocus = a && app.contains(a) ? (a.dataset.act ? '[data-act="' + a.dataset.act + '"]' : a.dataset.do ? '[data-do="' + a.dataset.do + '"]' : a.dataset.mode ? '[data-mode="' + a.dataset.mode + '"]' : a.dataset.pick ? '[data-pick="' + a.dataset.pick + '"]' : null) : null;
@@ -493,8 +530,15 @@
     });
     openSheet(sheetHead(L(S.useTitle)) + '<div class="useitem" data-c="' + (CAT_C[it.cat] || 'neutral') + '">' + ic(it.icon, 32) + '<div><h3>' + esc(L(it)) + ' <span class="num">×' + E.count(st, id) + '</span></h3><p>' + esc(L(u)) + '</p></div></div><p class="label">' + esc(L(S.useFor)) + '</p><div class="opts">' + rows + '</div>');
   }
+  function musicHtml() {
+    var lc = st && wantedTrack() ? L(E.loc(st)) : '', on = music.on;
+    return '<section class="musicbox"><h3 class="label">' + ic('music', 16) + esc(L(S.musicT)) + '</h3>' +
+      '<div class="musicrow"><button class="btn btn--secondary btn--sm" type="button" data-do="musictoggle" aria-pressed="' + on + '">' + ic(on ? 'volume-2' : 'volume-x', 16) + esc(L(on ? S.musicOff : S.musicOn)) + '</button>' +
+      '<label class="vol"><span>' + esc(L(S.volume)) + '</span><input type="range" min="0" max="100" step="1" value="' + Math.round(music.vol * 100) + '" data-vol aria-label="' + esc(L(S.volume)) + '"><output id="volout">' + Math.round(music.vol * 100) + '%</output></label></div>' +
+      '<p class="musicnote">' + esc(lc ? L(S.nowPlaying) + ': ' + lc : L(S.musicIdle)) + (blocked && on && lc ? ' ' + esc(L(S.musicBlocked)) : '') + '</p></section>';
+  }
   function menuSheet() {
-    openSheet(sheetHead(L(S.menuTitle)) + '<div class="btns">' + (view === 'play' ? '<button class="btn btn--secondary" type="button" data-do="abandon">' + esc(L(S.abandon)) + '</button>' : '') + '<button class="btn btn--secondary" type="button" data-do="tostart">' + esc(L(S.toStart)) + '</button><a class="btn btn--secondary" href="index.html">' + esc(L(S.home)) + '</a></div>');
+    openSheet(sheetHead(L(S.menuTitle)) + musicHtml() + '<div class="btns">' + (view === 'play' ? '<button class="btn btn--secondary" type="button" data-do="abandon">' + esc(L(S.abandon)) + '</button>' : '') + '<button class="btn btn--secondary" type="button" data-do="tostart">' + esc(L(S.toStart)) + '</button><a class="btn btn--secondary" href="index.html">' + esc(L(S.home)) + '</a></div>');
   }
 
   /* ---------- flow ---------- */
@@ -560,6 +604,7 @@
     if (d === 'begin') { view = 'play'; render(); }
     else if (d === 'confirm') { if (runEngine(function () { return E.confirm(st); })) { tab = 'act'; sel = 'you'; after(); } }
     else if (d === 'skipplay') { queue = []; finishPlayback(); }
+    else if (d === 'musictoggle') { music.on = !music.on; saveMusic(); syncMusic(); menuSheet(); }
     else if (d === 'bagtoggle') { if (bagOpen) closeBag(); else bagOpen = true; render(); }
     else if (d === 'repeat') { E.repeatLast(st, selPerson().id); after(); }
     else if (d === 'fillrest') { E.fillRest(st, selPerson().id); after(); }

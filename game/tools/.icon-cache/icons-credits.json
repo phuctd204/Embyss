@@ -616,6 +616,17 @@
     "trademark": false
   },
   {
+    "file": "ui-music.svg",
+    "icon": "ui:music",
+    "name": "Music",
+    "kind": "line",
+    "source": "@iconify-json/lucide@1.2.100",
+    "author": "Lucide Contributors",
+    "licence": "ISC",
+    "url": "https://github.com/lucide-icons/lucide",
+    "trademark": false
+  },
+  {
     "file": "ui-nut.svg",
     "icon": "ui:nut",
     "name": "Nut",
@@ -1048,6 +1059,28 @@
     "file": "ui-utensils.svg",
     "icon": "ui:utensils",
     "name": "Utensils",
+    "kind": "line",
+    "source": "@iconify-json/lucide@1.2.100",
+    "author": "Lucide Contributors",
+    "licence": "ISC",
+    "url": "https://github.com/lucide-icons/lucide",
+    "trademark": false
+  },
+  {
+    "file": "ui-volume-2.svg",
+    "icon": "ui:volume-2",
+    "name": "Volume",
+    "kind": "line",
+    "source": "@iconify-json/lucide@1.2.100",
+    "author": "Lucide Contributors",
+    "licence": "ISC",
+    "url": "https://github.com/lucide-icons/lucide",
+    "trademark": false
+  },
+  {
+    "file": "ui-volume-x.svg",
+    "icon": "ui:volume-x",
+    "name": "Volume X",
     "kind": "line",
     "source": "@iconify-json/lucide@1.2.100",
     "author": "Lucide Contributors",

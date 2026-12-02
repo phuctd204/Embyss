@@ -1,0 +1,13 @@
+/* Embyss play screen: music controls in the menu. Loaded last. */
+.musicbox { display: grid; gap: var(--s-3); padding: var(--s-4); border-radius: var(--r-md); background: color-mix(in oklab, var(--c-water) 18%, var(--bg)); }
+.musicbox .label { display: flex; align-items: center; gap: var(--s-2); }
+.musicrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+.musicrow .btn { display: inline-flex; align-items: center; gap: var(--s-2); }
+.vol { display: flex; align-items: center; gap: var(--s-3); flex: 1 1 220px; font-size: var(--t-small); }
+.vol input[type="range"] { flex: 1; min-width: 0; height: 28px; accent-color: var(--c-amber); cursor: pointer; }
+.vol output { font: 500 13px/1 var(--font-mono); min-width: 3.4ch; text-align: right; }
+.musicnote { margin: 0; font-size: 13px; color: var(--muted); }
+body.app[data-time="day"] .musicbox { background: color-mix(in oklab, var(--c-water) 22%, #fff); --ink: #18191b; --muted: #4a4b4d; color: #18191b; }
+body.app[data-time="day"] .musicbox .label, body.app[data-time="day"] .musicbox .musicnote, body.app[data-time="day"] .musicbox .vol span { color: #4a4b4d; }
+body.app[data-time="day"] .musicbox .btn--secondary { background: #fff; color: #18191b; }
+body.app[data-time="day"] .vol output { color: #18191b; }

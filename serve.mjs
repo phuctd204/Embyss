@@ -24,8 +24,18 @@ createServer(async (req, res) => {
     if (!file.startsWith(root)) { res.writeHead(403).end('Forbidden'); return; }
     const s = await stat(file);
     if (!s.isFile()) throw new Error('not a file');
-    res.writeHead(200, { 'Content-Type': types[extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
-    res.end(await readFile(file));
+    const type = types[extname(file).toLowerCase()] || 'application/octet-stream';
+    const buf = await readFile(file), range = /^bytes=(d*)-(d*)$/.exec(req.headers.range || '');
+    /* audio needs byte ranges, so the browser can seek (to loop a track) and know its length */
+    if (range && (range[1] || range[2])) {
+      let start = range[1] ? Number(range[1]) : Math.max(0, buf.length - Number(range[2])), end = range[1] && range[2] ? Number(range[2]) : buf.length - 1;
+      end = Math.min(end, buf.length - 1);
+      if (start > end) { res.writeHead(416, { 'Content-Range': 'bytes */' + buf.length }).end(); return; }
+      res.writeHead(206, { 'Content-Type': type, 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes', 'Content-Range': 'bytes ' + start + '-' + end + '/' + buf.length, 'Content-Length': end - start + 1 });
+      res.end(buf.subarray(start, end + 1)); return;
+    }
+    res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store', 'Accept-Ranges': 'bytes', 'Content-Length': buf.length });
+    res.end(buf);
   } catch {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found');
   }
