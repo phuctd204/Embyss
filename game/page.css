@@ -121,3 +121,9 @@ html:not([data-motion="off"]) .hero--film .btn--secondary:hover, html:not([data-
 /* statement: the headline is flame red, the line under it is the ink colour */
 .statement h2, .statement h2.mo-lt__type { color: #e8380f; }
 .statement__fire { color: var(--ink); }
+
+/* hero: the picture never touches the section under it, whatever the window height */
+main > .hero--film { height: auto; min-height: 100svh; padding-bottom: clamp(32px, 5vw, 64px); }
+main > .hero--film { display: flex; flex-direction: column; }
+main > .hero--film > .wrap { height: auto; flex: 1 1 auto; display: flex; flex-direction: column; }
+main > .hero--film .hero__in { flex: 1 1 auto; }
