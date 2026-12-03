@@ -13,7 +13,7 @@ Mỗi ván rút ngẫu nhiên một hoàn cảnh: **8 địa điểm** (hoang đ
 - **Hai buổi mỗi ngày.** Buổi ngày 5 đến 17 giờ, buổi đêm 17 đến 5 giờ. Mỗi buổi bạn xếp một loạt việc cho từng người sống sót cho đủ 12 giờ, rồi xác nhận để nhật ký chạy từng dòng. Sự kiện có lựa chọn sẽ dừng lại chờ bạn.
 - **Quản lý nguồn lực.** Mỗi người cần 1 nước và 1 thức ăn mỗi ngày. Tìm nước, tìm thức ăn, thu vật liệu, thám hiểm, nghỉ ngơi, ngủ, chế tạo, xây doanh trại, phát tín hiệu.
 - **Doanh trại.** Chỗ trú (quyết định số người nhận được), lửa trại, máng hứng mưa, vườn, bẫy, hàng rào, tháp quan sát, xưởng, giếng đá, lò xông khói, cột mốc đá.
-- **Nhóm sống sót.** Bắt đầu một mình, nhận thêm người qua sự kiện khi chỗ trú còn chỗ. Mỗi người có máu, thể lực, tinh thần riêng và bạn giao việc cụ thể cho từng người.
+- **Nhóm sống sót.** Bắt đầu một mình, nhận thêm người qua sự kiện khi chỗ trú còn chỗ (tối đa 4 người). Cấp chỗ trú cao mở khóa thêm công trình và mở rộng kho thực phẩm, nguyên liệu. Mỗi người có máu, thể lực, tinh thần riêng và bạn giao việc cụ thể cho từng người.
 - **Nội dung.** 294 sự kiện (ngẫu nhiên, chuỗi nhiều ngày, riêng cho Endless), 82 vật phẩm, 29 công thức chế tạo, kỹ năng học từ sách, tin tức và bản đồ rút ngắn thời gian chờ cứu hộ.
 - **Hai chế độ.**
   - **Classic:** sống đến khi cứu hộ tìm thấy bạn. Cứu hộ đến khi đủ điểm tiến độ ẩn, tín hiệu, tin tức, lửa và tháp kéo nó lại gần.

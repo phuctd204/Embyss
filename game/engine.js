@@ -17,7 +17,6 @@
   var UNLOCK_STRUCT = { shelter: 1, fire: 2, catcher: 3, garden: 4, trap: 4, palisade: 5, tower: 6, workshop: 6, well: 5, smoker: 5, beacon: 7 };
   var STRUCT_T = { shelter: 3, fire: 1, catcher: 2, garden: 3, trap: 2, palisade: 4, tower: 4, workshop: 3, well: 4, smoker: 3, beacon: 4 };
   var CREW_DAY = 4, ITEM_DAY = 3, EVENT_DAY = 2, RECIPE_DAY = 3, WORKSHOP_DAY = 6;
-  var SHELTER_BASE = { ruins: 4, jungle: 3, island: 3, canyon: 3, cave: 3, swamp: 2, desert: 2, snow: 2 };
   var MSG = {
     food:    { vi: 'đi tìm thức ăn.', en: 'goes looking for food.' },
     water:   { vi: 'đi tìm nước.', en: 'goes looking for water.' },
@@ -52,7 +51,18 @@
   function crew(st) { return st.people.slice(1); }
   function byId(st, id) { for (var i = 0; i < st.people.length; i++) if (st.people[i].id === id) return st.people[i]; return null; }
   function crewActive(st) { return st.day >= CREW_DAY; }
-  function capacity(st) { return st.capBase + 1 + (st.camp.shelter || 0); }
+  /* the camp holds at most four people, however high the shelter goes; higher levels unlock more buildings and a bigger store */
+  var MAX_CREW = 4;
+  function capacity(st) { return Math.min(MAX_CREW, st.capBase + 1 + (st.camp.shelter || 0)); }
+  /* the shelter level a building needs (the shelter is the camp's floor space) */
+  var SHELTER_REQ = { shelter: 0, fire: 0, catcher: 1, trap: 1, garden: 2, well: 2, workshop: 3, palisade: 3, smoker: 3, tower: 4, beacon: 5 };
+  /* the store: food and water together, and raw materials, each with a cap that grows with the shelter (gear is unlimited) */
+  var STORE_BASE = { food: 10, mat: 30 }, STORE_STEP = { food: 6, mat: 15 };
+  var STORE_KIND = { water: 'food', food: 'food', material: 'mat' };
+  function storeKind(id) { var it = D.items[id]; return it ? STORE_KIND[it.cat] || null : null; }
+  function storeCap(st, kind) { return STORE_BASE[kind] + STORE_STEP[kind] * (st.camp.shelter || 0); }
+  function storeUsed(st, kind) { var t = 0; for (var id in st.items) if (storeKind(id) === kind) t += st.items[id]; return t; }
+  function storeRoom(st, kind) { return Math.max(0, storeCap(st, kind) - storeUsed(st, kind)); }
   function hasRoom(st) { return st.people.length < capacity(st); }
   function skill(st, k) { return !!st.skills[k]; }
   /* a skill has levels: reading a second book of the same kind raises it to level 2, the top */
@@ -127,6 +137,7 @@
   function count(st, id) { return st.items[id] || 0; }
   function addItem(st, id, n) {
     if (!D.items[id] || !n) return 0;
+    if (n > 0 && !st.noCap) { var kd = storeKind(id); if (kd) { var room = storeRoom(st, kd); if (n > room) { st.lostCap = (st.lostCap || 0) + (n - room); n = room; if (!n) return 0; } } }
     var before = count(st, id), after = Math.max(0, before + n);
     if (after) st.items[id] = after; else delete st.items[id];
     return after - before;
@@ -166,8 +177,7 @@
 
   /* ---------- new run ---------- */
   function shelterMaxFor(sc) {
-    var base = SHELTER_BASE[sc.loc] || 3, sev = sc.sev || 1;
-    return clamp(base + (sev >= 1.15 ? -1 : sev <= 0.9 ? 1 : 0), 1, 5);
+    return 5;
   }
   function newRun(opt) {
     opt = opt || {};
@@ -184,6 +194,7 @@
     st.people.push(me);
     /* every run starts with the player alone; survivors arrive through events once the shelter has room */
     st.capBase = st.people.length - 1;
+    st.noCap = true;
     var f = sc.items || {}; for (var k in f) addItem(st, k, amt(st, f[k]));
     if (sc.flags) sc.flags.forEach(function (fl) { st.flags[fl] = true; });
     if (sc.chain) sc.chain.forEach(function (c) { schedule(st, c.id, c.days); });
@@ -193,6 +204,7 @@
     /* day one is a guided, quiet day: make sure the tutorial can be finished */
     if (count(st, 'wood') < 3) addItem(st, 'wood', 3 - count(st, 'wood'));
     if (count(st, 'fiber') < 2) addItem(st, 'fiber', 2 - count(st, 'fiber'));
+    st.noCap = false;
     settleIdle(st);
     return st;
   }
@@ -219,6 +231,14 @@
   function rollWeather(st) {
     var l = D.locations[st.locId] || {}, w = l.weather || {}, ids = Object.keys(D.weather);
     return wpick(st, ids, function (id) { return (w[id] !== undefined ? w[id] : D.weather[id].w); }) || 'clear';
+  }
+  /* a follow-up that brings a newcomer waits until the camp has room */
+  function dueChain(st) {
+    return st.chains.filter(function (c) {
+      if (c.day > st.day) return false;
+      var ev = D.events.filter(function (e) { return e.id === c.id; })[0];
+      return !(ev && addsCrew(ev) && !hasRoom(st));
+    })[0] || null;
   }
   function schedule(st, id, days) { var d = Array.isArray(days) ? ri(st, days[0], days[1]) : (days || 1); st.chains.push({ id: id, day: st.day + d }); }
 
@@ -331,7 +351,7 @@
       if (e.when && e.when.act && e.when.act.indexOf(act) >= 0) w *= 1.8;
       if (st.seen[e.id] && !e.repeat) w *= 0.04;
       if (st.hist.indexOf(e.id) >= 0) w *= 0.02;
-      if (addsCrew(e) && !hasRoom(st)) w *= 0.35;
+      if (addsCrew(e) && !hasRoom(st)) return 0;
       return w;
     });
   }
@@ -376,7 +396,7 @@
     if (ev.opts && ev.opts.length) {
       inst.opts = ev.opts.map(function (o, i) {
         var chk = needOk(st, o.need, who);
-        if (chk.ok && addsCrew(o.outs || []) && !hasRoom(st)) chk = { ok: false, why: { vi: 'Chưa đủ chỗ trú, hãy nâng cấp chỗ trú', en: 'No room, upgrade the shelter first' } };
+        if (chk.ok && addsCrew(o.outs || []) && !hasRoom(st)) chk = { ok: false, why: capacity(st) >= MAX_CREW ? { vi: 'Nhóm đã đủ ' + MAX_CREW + ' người', en: 'The group is already ' + MAX_CREW + ' strong' } : { vi: 'Chưa đủ chỗ trú, hãy nâng cấp chỗ trú', en: 'No room, upgrade the shelter first' } };
         return { i: i, vi: fill(o.vi, ctx.vi), en: fill(o.en, ctx.en), ok: chk.ok, why: chk.why || null, hint: o.hint ? fillObj(o.hint, ctx) : null, risk: !!o.risk, need: o.need || null };
       });
       st.pending = inst;
@@ -416,6 +436,8 @@
     if (a === 'sleep') info.blocks = 1;
     if (a === 'build') { info.blocks = 0; return info; }
     if (info.blocks > left) { info.ok = false; info.why = { vi: 'Không đủ giờ trong buổi', en: 'Not enough hours left' }; return info; }
+    var gk = a === 'water' || a === 'food' ? 'food' : a === 'mat' ? 'mat' : null;
+    if (gk && storeRoom(st, gk) < 1) { info.ok = false; info.why = gk === 'food' ? { vi: 'Kho thực phẩm đầy, hãy nâng cấp chỗ trú', en: 'The food store is full, upgrade the shelter' } : { vi: 'Kho nguyên liệu đầy, hãy nâng cấp chỗ trú', en: 'The materials store is full, upgrade the shelter' }; return info; }
     if (a === 'signal') {
       var rw = withRes(st, { wood: 1 });
       if (count(st, 'wood') < rw.wood && count(st, 'flare') < 1 + (reserved(st).flare || 0)) { info.ok = false; info.why = { vi: 'Cần gỗ hoặc pháo sáng', en: 'Needs wood or a flare' }; }
@@ -469,8 +491,8 @@
   function structList(st, who) {
     return D.structOrder.map(function (sid) {
       var lvl = st.camp[sid] || 0, max = structMax(st, sid), cost = structCost(st, sid), blocks = structBlocks(st, sid);
-      var unlocked = st.day >= UNLOCK_STRUCT[sid], queued = queuedAll(st, 'build', sid), full = lvl + queued >= max, time = who ? free(st, who) >= blocks : true, afford = hasAll(st, withRes(st, cost));
-      return { id: sid, level: lvl, max: max, cost: cost, blocks: blocks, unlocked: unlocked, unlockDay: UNLOCK_STRUCT[sid], full: full, queued: queued, canAfford: afford, time: time, ok: unlocked && !full && afford && time && !queued };
+      var needSh = SHELTER_REQ[sid] || 0, shOk = (st.camp.shelter || 0) >= needSh, unlocked = st.day >= UNLOCK_STRUCT[sid] && shOk, queued = queuedAll(st, 'build', sid), full = lvl + queued >= max, time = who ? free(st, who) >= blocks : true, afford = hasAll(st, withRes(st, cost));
+      return { id: sid, level: lvl, max: max, cost: cost, blocks: blocks, unlocked: unlocked, unlockDay: UNLOCK_STRUCT[sid], needShelter: needSh, shelterOk: shOk, dayOk: st.day >= UNLOCK_STRUCT[sid], full: full, queued: queued, canAfford: afford, time: time, ok: unlocked && !full && afford && time && !queued };
     });
   }
 
@@ -508,10 +530,12 @@
       if (useFlare) { addItem(st, 'flare', -1); delta['i:flare'] = -1; st.signal += 3; st.rescueP += 10; text = { vi: nm.vi + ' bắn pháo sáng lên trời.', en: nm.en + (who.you ? ' fire' : ' fires') + ' a flare into the sky.' }; }
       else { addItem(st, 'wood', -1); delta['i:wood'] = -1; var sg = (st.fire ? 1 : 0) + (st.camp.tower || 0); st.signal += 1; st.rescueP += 3 + sg; text = { vi: nm.vi + ' đốt khói báo hiệu.', en: nm.en + (who.you ? ' light' : ' lights') + ' a smoke signal.' }; }
     } else {
+      st.lostCap = 0;
       var got = a === 'explore' ? exploreRoll(st, who) : gatherRoll(st, who, a), any = false;
       for (var g in got) { var n = addItem(st, g, got[g]); if (n) { delta['i:' + g] = n; any = true; } }
       if (a === 'explore' && skill(st, 'navigation')) { if (st.mode === 'classic') st.rescueP += 2 * skillLvl(st, 'navigation'); else st.signal += skillLvl(st, 'navigation'); }
       text = any ? { vi: nm.vi + ' ' + MSG[a].vi, en: nm.en + ' ' + MSG[a].en } : { vi: nm.vi + ' ' + MSG.none.vi, en: nm.en + ' ' + MSG.none.en };
+      if (st.lostCap > 0) text = { vi: text.vi + ' Kho đầy, phải bỏ lại bớt.', en: text.en + ' The store is full, so some was left behind.' };
     }
     if (enUse > 0) { var e2 = enUse; who.en = clamp(who.en - e2, 0, 100); delta.en = (delta.en || 0) - e2; }
     var pos0 = who.pos;
@@ -527,7 +551,7 @@
       if (st.weather === 'storm') chance += 0.08;
       if (nightAt && a !== 'sleep' && a !== 'rest') chance += 0.1;
       if (who.mo < 25) chance += 0.05;
-      var due = st.day >= 3 ? st.chains.filter(function (c3) { return c3.day <= st.day; })[0] : null;
+      var due = st.day >= 3 ? dueChain(st) : null;
       if (due) { st.chains.splice(st.chains.indexOf(due), 1); var cev = D.events.filter(function (e) { return e.id === due.id; })[0]; if (cev) launched = launchEvent(st, cev, who, pos0); }
       if (!launched && rnd(st) < chance) { var ev = pickEvent(st, a, nightAt, who); if (ev) launched = launchEvent(st, ev, who, pos0); }
       if (launched && launched.auto) {
@@ -737,7 +761,7 @@
     log(st, 'sys', { vi: 'Ngày ' + st.day + ', 5 giờ sáng.', en: 'Day ' + st.day + ', 5 a.m.' });
     if (st.mode === 'classic' && st.day >= 5 && st.rescueP >= st.rescueNeed) { win(st); return; }
     settleIdle(st);
-    var due = st.chains.filter(function (cc) { return cc.day <= st.day; })[0];
+    var due = dueChain(st);
     if (due && !st.pending && st.day >= 3) {
       st.chains.splice(st.chains.indexOf(due), 1);
       var ev = D.events.filter(function (e) { return e.id === due.id; })[0];
@@ -783,7 +807,7 @@
     newRun: newRun, restore: restore, useCheck: useCheck, doAction: doAction, queue: queue, unqueue: unqueue, clearPlan: clearPlan, fillRest: fillRest, repeatLast: repeatLast, confirm: confirm, waiting: waiting, everyoneReady: everyoneReady, advance: advance, simEn: simEn, free: free, limit: limit, planBlocks: planBlocks, restCalc: restCalc, sleepCalc: sleepCalc, enCost: enCost, active: active, choose: choose, useItem: useItem,
     listActions: listActions, recipes: recipes, structList: structList, count: count, stock: stock, needOk: needOk, hasAll: hasAll,
     summary: summary, loc: loc, scen: scen, you: you, crew: crew, byId: byId, capacity: capacity, hasRoom: hasRoom, crewActive: crewActive,
-    hourOf: function (pos) { return (5 + pos * 2) % 24; }, night: night, skill: skill, skillLevel: skillLvl
+    hourOf: function (pos) { return (5 + pos * 2) % 24; }, night: night, skill: skill, skillLevel: skillLvl, storeCap: storeCap, storeUsed: storeUsed, storeRoom: storeRoom, MAX_CREW: MAX_CREW, SHELTER_REQ: SHELTER_REQ, STORE_BASE: STORE_BASE, STORE_STEP: STORE_STEP
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.EmbyssEngine;
 })(typeof window !== 'undefined' ? window : globalThis);

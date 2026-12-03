@@ -21,3 +21,6 @@ body.app[data-time="day"] .vol output { color: #18191b; }
 .arow .vol input[type="range"] { width: 100%; min-width: 0; }
 .arow .vol output { text-align: right; }
 @media (max-width: 480px) { .arow .musicrow { grid-template-columns: minmax(0, 1fr) 3.6ch; } .arow .musicrow .btn { grid-column: 1 / -1; } .arow .vol span { display: none; } }
+
+/* a full store: the count turns the warm warning colour */
+.app .bagsec__head b.full, body.app[data-time="day"] .bagsec__head b.full { color: #b3261e; font-weight: 700; }

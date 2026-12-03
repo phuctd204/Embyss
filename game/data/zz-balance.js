@@ -81,4 +81,7 @@
   suffix(D.structures.beacon && D.structures.beacon.d, ' Ở Endless: mỗi cấp thêm 1 tín hiệu mỗi đêm.', ' In Endless each level adds 1 signal a night.');
   suffix(D.skills && D.skills.navigation && D.skills.navigation.d, ' Ở Endless: mỗi chuyến thêm tín hiệu.', ' In Endless each trip adds signal.');
   suffix(D.skills && D.skills.navigation && D.skills.navigation.d2, ' Ở Endless: mỗi chuyến thêm tín hiệu.', ' In Endless each trip adds signal.');
+
+  /* 6. the shelter is the camp's floor space: its level sets the group size (4 at most), which buildings can be put up, and how much the store holds */
+  D.structures.shelter.d = tx('Ngủ hồi thêm sức, giảm hại thời tiết. Mỗi cấp: +1 chỗ (nhóm tối đa 4 người), mở khóa thêm công trình, kho thực phẩm +6 và nguyên liệu +15.', 'Better sleep, less weather damage. Each level: +1 room (the group is 4 at most), unlocks more buildings, and the food store grows by 6 and the materials store by 15.');
 })(typeof window !== 'undefined' ? window : globalThis);

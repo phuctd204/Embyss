@@ -179,3 +179,10 @@ Avoid repeating the same plot in different words: each event needs its own situa
 ## Balance pass (zz-balance.js)
 
 Loaded last. Rewrites the `mat` gather tables, adds the structures `well`, `smoker`, `beacon` (their nightly effects are in engine.js) and the items `hammer` (`buildDiscount: 1`, structures cost 1 less of each material), `mortar`, `waterfilter`, `trapcage`. New events for them are in events-balance.js (ids start with `b_`).
+
+## The shelter as floor space (engine.js)
+
+- The group is at most 4 people (`MAX_CREW`), however high the shelter goes. While it is full, events that add a newcomer are never picked, and chain follow-ups that bring one wait until someone leaves or dies.
+- Each shelter level needs for a building (`SHELTER_REQ`): catcher and trap 1, garden and well 2, workshop, palisade and smoker 3, tower 4, beacon 5. Fire needs none.
+- The store holds food and water together (10 + 6 per level) and raw materials (30 + 15 per level); gear is unlimited. A full store blocks gathering that kind of item, and anything gained from events past the cap is left behind. The starting kit is never trimmed.
+- In Classic every place can raise the shelter to level 5.

@@ -70,7 +70,7 @@
     sleepTitle: { vi: 'Ngủ bao lâu?', en: 'Sleep for how long?' }, toEnd: { vi: 'Ngủ hết buổi', en: 'Sleep the rest of the session' },
     sleepWarn: { vi: 'Dưới 6 giờ: thiếu ngủ, mất máu', en: 'Under 6 hours: sleep debt, lose health' }, sleepOk: { vi: 'Ngủ đủ', en: 'A full night' },
     build: { vi: 'Xây doanh trại', en: 'Build the camp' }, craft: { vi: 'Chế tạo', en: 'Craft' }, buildBtn: { vi: 'Xếp việc xây', en: 'Plan build' }, craftBtn: { vi: 'Xếp việc chế', en: 'Plan craft' },
-    close: { vi: 'Đóng', en: 'Close' }, maxed: { vi: 'Đã tối đa', en: 'At maximum' }, inPlan: { vi: 'Đã có trong kế hoạch', en: 'Already in a plan' }, unlockDay: { vi: 'Mở khóa ngày', en: 'Unlocks on day' },
+    close: { vi: 'Đóng', en: 'Close' }, maxed: { vi: 'Đã tối đa', en: 'At maximum' }, inPlan: { vi: 'Đã có trong kế hoạch', en: 'Already in a plan' }, unlockDay: { vi: 'Mở khóa ngày', en: 'Unlocks on day' }, needShelter: { vi: 'Cần chỗ trú cấp', en: 'Needs shelter level' }, store: { vi: 'Kho', en: 'Store' }, storeFull: { vi: 'Kho đầy', en: 'Store full' }, costWord: { vi: 'Cần', en: 'Needs' }, timeWord: { vi: 'Thời gian', en: 'Time' }, unlocksAt: { vi: 'Mở khóa theo cấp', en: 'Unlocks by level' }, groupMax: { vi: 'Nhóm tối đa', en: 'Group limit' },
     useTitle: { vi: 'Dùng vật dụng', en: 'Use an item' }, useFor: { vi: 'Dùng cho', en: 'Use on' }, useLocked: { vi: 'Dùng được từ ngày 3', en: 'Usable from day 3' },
     menuTitle: { vi: 'Menu ván chơi', en: 'Run menu' }, abandon: { vi: 'Bỏ ván này', en: 'Abandon this run' }, toStart: { vi: 'Về màn chọn chế độ', en: 'Back to mode choice' }, home: { vi: 'Về trang chủ', en: 'Back to the home page' },
     won: { vi: 'Bạn đã được cứu', en: 'You were rescued' }, lost: { vi: 'Bạn đã chết', en: 'You died' },
@@ -357,6 +357,7 @@
     out += '\n' + (src.length ? L(S.foundBy) + ': ' + src.join(', ') : L(S.notFound));
     return out;
   }
+  function capOf(sec) { return sec.id === 'food' ? E.storeCap(st, 'food') : sec.id === 'mat' ? E.storeCap(st, 'mat') : 0; }
   var BAGSEC = [
     { id: 'food', i: 'utensils', c: 'food', n: { vi: 'Thực phẩm', en: 'Food' }, cats: ['water', 'food'] },
     { id: 'mat', i: 'tree-pine', c: 'wood', n: { vi: 'Nguyên liệu', en: 'Materials' }, cats: ['material'] },
@@ -380,7 +381,7 @@
       var mine = ids.filter(function (id) { return sec.cats.indexOf(D.items[id].cat) >= 0; });
       var n = mine.reduce(function (a, id) { return a + st.items[id]; }, 0), glow = mine.some(function (id) { return usableNow(D.items[id], id); }), open = !!bagSec[sec.id];
       if (glow) anyUse = true;
-      return '<div class="bagsec" data-c="' + sec.c + '"><button class="bagsec__head" type="button" data-bagsec="' + sec.id + '" aria-expanded="' + open + '">' + ic(sec.i, 18) + '<span>' + esc(L(sec.n)) + '</span><b>' + n + '</b>' + (glow ? '<i class="glowdot" aria-hidden="true"></i>' : '') + '<i class="chev' + (open ? ' open' : '') + '">' + ic('chevron-right', 14) + '</i></button>' +
+      return '<div class="bagsec" data-c="' + sec.c + '"><button class="bagsec__head" type="button" data-bagsec="' + sec.id + '" aria-expanded="' + open + '">' + ic(sec.i, 18) + '<span>' + esc(L(sec.n)) + '</span><b' + (capOf(sec) && n >= capOf(sec) ? ' class="full" title="' + esc(L(S.storeFull)) + '"' : '') + '>' + n + (capOf(sec) ? '/' + capOf(sec) : '') + '</b>' + (glow ? '<i class="glowdot" aria-hidden="true"></i>' : '') + '<i class="chev' + (open ? ' open' : '') + '">' + ic('chevron-right', 14) + '</i></button>' +
         (open ? '<div class="bagsec__body">' + (mine.length ? '<div class="inv">' + mine.map(cell).join('') + '</div>' : '<p class="inv-empty">' + esc(L(S.invEmpty)) + '</p>') + '</div>' : '') + '</div>';
     }).join('');
     var total = ids.reduce(function (a, id) { return a + st.items[id]; }, 0);
@@ -504,12 +505,24 @@
   function sheetHead(title) { return '<div class="sheet__head"><h2>' + esc(title) + '</h2><button class="btn btn--secondary btn--sm" type="button" data-close>' + esc(L(S.close)) + '</button></div>'; }
   /* what can be done right now comes first; the rest keep their order */
   function byReady(list, rank) { return list.map(function (x, i) { return { x: x, i: i, r: rank(x) }; }).sort(function (a, b) { return a.r - b.r || a.i - b.i; }).map(function (o) { return o.x; }); }
+  function structTip(x) {
+    var def = D.structures[x.id], out = L(def) + ' · ' + L(S.level) + ' ' + x.level + (st.mode === 'classic' ? '/' + x.max : '') + '\n' + L(def.d);
+    out += '\n' + L(S.costWord) + ': ' + Object.keys(x.cost).map(function (id) { return itemName(id) + ' ' + x.cost[id]; }).join(', ') + ' · ' + L(S.timeWord) + ': ' + x.blocks * 2 + ' ' + L(S.hrs);
+    if (x.needShelter && !x.shelterOk) out += '\n' + L(S.needShelter) + ' ' + x.needShelter;
+    if (x.id === 'shelter') {
+      out += '\n' + L(S.room) + ': ' + st.people.length + '/' + E.capacity(st) + ' ' + L(S.roomOf) + ' (' + L(S.groupMax) + ' ' + E.MAX_CREW + ')';
+      out += '\n' + L(S.store) + ': ' + E.storeUsed(st, 'food') + '/' + E.storeCap(st, 'food') + ' ' + L({ vi: 'thực phẩm', en: 'food' }) + ', ' + E.storeUsed(st, 'mat') + '/' + E.storeCap(st, 'mat') + ' ' + L({ vi: 'nguyên liệu', en: 'materials' });
+      var byLv = {}; Object.keys(E.SHELTER_REQ).forEach(function (id) { var n = E.SHELTER_REQ[id]; if (n > 0 && D.structures[id]) (byLv[n] = byLv[n] || []).push(L(D.structures[id])); });
+      out += '\n' + L(S.unlocksAt) + ': ' + Object.keys(byLv).map(function (n) { return n + ' = ' + byLv[n].join(', '); }).join(' · ');
+    }
+    return out;
+  }
   function buildSheet() {
     var p = selPerson(), step = tutStep();
     var li = byReady(E.structList(st, p), function (x) { return x.ok ? 0 : x.unlocked && !x.full && !x.queued && x.canAfford ? 1 : x.unlocked && !x.full && !x.queued ? 2 : 3; }).map(function (x) {
       var def = D.structures[x.id], allowed = !step || x.id === 'shelter', ok = x.ok && allowed;
-      var note = !x.unlocked ? '<span class="chip2">' + esc(L(S.unlockDay)) + ' ' + x.unlockDay + '</span>' : x.queued ? '<span class="chip2">' + esc(L(S.inPlan)) + '</span>' : x.full ? '<span class="chip2">' + esc(L(S.maxed)) + '</span>' : '<div class="chips">' + costChips(x.cost) + '<span class="chip2" data-c="amber">' + ic('hourglass', 14) + x.blocks * 2 + ' ' + esc(L(S.hrs)) + '</span></div>';
-      return '<li data-c="gold" class="' + (x.unlocked ? '' : 'locked') + '">' + ic(def.icon, 32) + '<div><h3>' + esc(L(def)) + ' · ' + esc(L(S.level)) + ' ' + x.level + (st.mode === 'classic' ? '/' + x.max : '') + '</h3><p>' + esc(L(def.d)) + (x.id === 'shelter' ? ' ' + esc(L({ vi: '(+1 chỗ cho người mới)', en: '(+1 room for a newcomer)' })) : '') + '</p>' + note + '</div>' +
+      var note = !x.unlocked ? '<span class="chip2">' + (!x.dayOk ? esc(L(S.unlockDay)) + ' ' + x.unlockDay : ic('tent', 14) + esc(L(S.needShelter)) + ' ' + x.needShelter) + '</span>' : x.queued ? '<span class="chip2">' + esc(L(S.inPlan)) + '</span>' : x.full ? '<span class="chip2">' + esc(L(S.maxed)) + '</span>' : '<div class="chips">' + costChips(x.cost) + '<span class="chip2" data-c="amber">' + ic('hourglass', 14) + x.blocks * 2 + ' ' + esc(L(S.hrs)) + '</span></div>';
+      return '<li data-c="gold" tabindex="0" data-tip="' + esc(structTip(x)) + '" class="' + (x.unlocked ? '' : 'locked') + '">' + ic(def.icon, 32) + '<div><h3>' + esc(L(def)) + ' · ' + esc(L(S.level)) + ' ' + x.level + (st.mode === 'classic' ? '/' + x.max : '') + '</h3><p>' + esc(L(def.d)) + (x.id === 'shelter' ? ' ' + esc(L({ vi: '(+1 chỗ cho người mới, tối đa ' + E.MAX_CREW + ' người)', en: '(+1 room for a newcomer, up to ' + E.MAX_CREW + ' people)' })) : '') + '</p>' + note + '</div>' +
         '<button class="btn btn--primary btn--sm" type="button" data-build="' + x.id + '"' + (ok ? '' : ' disabled') + '>' + esc(L(S.buildBtn)) + '</button></li>';
     }).join('');
     openSheet(sheetHead(L(S.build)) + '<ul class="list">' + li + '</ul>');
@@ -518,7 +531,7 @@
     var li = byReady(E.recipes(st, selPerson()), function (x) { return x.ok ? 0 : x.why && x.why.vi.indexOf('giờ') >= 0 ? 1 : x.why && x.why.vi.indexOf('Thiếu vật liệu') >= 0 ? 2 : 3; }).map(function (x) {
       var r = x.r, outId = Object.keys(r.out)[0], it = D.items[outId];
       var why = !x.ok && x.why && (x.why.vi.indexOf('xưởng') >= 0 || x.why.vi.indexOf('Mở khóa') >= 0 || x.why.vi.indexOf('giờ') >= 0) ? '<p>' + esc(L(x.why)) + '</p>' : '';
-      return '<li data-c="copper">' + ic(it.icon, 32) + '<div><h3>' + esc(L(r)) + (r.out[outId] > 1 ? ' ×' + r.out[outId] : '') + '</h3>' + (it.use ? '<p>' + esc(L(it.use)) + '</p>' : '') + '<div class="chips">' + costChips(r.in) + '<span class="chip2" data-c="amber">' + ic('hourglass', 14) + '2 ' + esc(L(S.hrs)) + '</span></div>' + why + '</div>' +
+      return '<li data-c="copper" tabindex="0" data-tip="' + esc(L(r) + '\n' + tipText(outId)) + '">' + ic(it.icon, 32) + '<div><h3>' + esc(L(r)) + (r.out[outId] > 1 ? ' ×' + r.out[outId] : '') + '</h3>' + (it.use ? '<p>' + esc(L(it.use)) + '</p>' : '') + '<div class="chips">' + costChips(r.in) + '<span class="chip2" data-c="amber">' + ic('hourglass', 14) + '2 ' + esc(L(S.hrs)) + '</span></div>' + why + '</div>' +
         '<button class="btn btn--primary btn--sm" type="button" data-craft="' + r.id + '"' + (x.ok ? '' : ' disabled') + '>' + esc(L(S.craftBtn)) + '</button></li>';
     }).join('');
     openSheet(sheetHead(L(S.craft)) + '<ul class="list">' + li + '</ul>');
