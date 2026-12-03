@@ -174,3 +174,7 @@ with a hint) and at most about 1 event in 25. Items: 1 to 3 of a thing is a norm
 Roughly 40% of events help, 40% hurt, 20% are trade-offs. Good items unlock better options in later events
 (rope, knife, torch, medicine, weapons), so many events should offer an option that needs something the player may carry.
 Avoid repeating the same plot in different words: each event needs its own situation, stakes and outcome.
+
+## Balance pass (zz-balance.js)
+
+Loaded last. Rewrites the `mat` gather tables, adds the structures `well`, `smoker`, `beacon` (their nightly effects are in engine.js) and the items `hammer` (`buildDiscount: 1`, structures cost 1 less of each material), `mortar`, `waterfilter`, `trapcage`. New events for them are in events-balance.js (ids start with `b_`).

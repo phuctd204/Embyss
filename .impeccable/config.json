@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "play.html"
+        ],
+        "createdAt": "2026-12-03T12:15:56.798Z",
+        "reason": "user requested the red glowing dot that marks usable bag items (play-v8.css glowdot/usedot)"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "play.html"
+        ],
+        "createdAt": "2026-12-03T12:15:56.934Z",
+        "reason": "same user-requested red glow on usable items"
+      }
+    ]
+  }
+}

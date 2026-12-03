@@ -14,8 +14,8 @@
   var EN = { explore: 6, water: 3, food: 4, mat: 5, build: 5, signal: 2, craft: 0, rest: 0, sleep: 0 };
   var BASE_EVT = { explore: 0.85, water: 0.38, food: 0.46, mat: 0.42, rest: 0.14, sleep: 0.08, build: 0.22, craft: 0.1, signal: 0.28 };
   var UNLOCK_ACT = { explore: 1, water: 1, build: 1, sleep: 1, food: 2, mat: 2, rest: 2, craft: 3, signal: 6 };
-  var UNLOCK_STRUCT = { shelter: 1, fire: 2, catcher: 3, garden: 4, trap: 4, palisade: 5, tower: 6, workshop: 6 };
-  var STRUCT_T = { shelter: 3, fire: 1, catcher: 2, garden: 3, trap: 2, palisade: 4, tower: 4, workshop: 3 };
+  var UNLOCK_STRUCT = { shelter: 1, fire: 2, catcher: 3, garden: 4, trap: 4, palisade: 5, tower: 6, workshop: 6, well: 5, smoker: 5, beacon: 7 };
+  var STRUCT_T = { shelter: 3, fire: 1, catcher: 2, garden: 3, trap: 2, palisade: 4, tower: 4, workshop: 3, well: 4, smoker: 3, beacon: 4 };
   var CREW_DAY = 4, ITEM_DAY = 3, EVENT_DAY = 2, RECIPE_DAY = 3, WORKSHOP_DAY = 6;
   var SHELTER_BASE = { ruins: 4, jungle: 3, island: 3, canyon: 3, cave: 3, swamp: 2, desert: 2, snow: 2 };
   var MSG = {
@@ -140,7 +140,7 @@
   function structCost(st, sid) {
     var def = D.structures[sid], lvl = st.camp[sid] || 0, out = {}, g = Math.pow(1.35, lvl);
     for (var k in def.cost) out[k] = Math.max(1, Math.ceil(def.cost[k] * g));
-    if (skill(st, 'building')) for (var k2 in out) out[k2] = Math.max(1, out[k2] - 1);
+    if (skill(st, 'building') || count(st, 'hammer')) for (var k2 in out) out[k2] = Math.max(1, out[k2] - 1);
     return out;
   }
   function structBlocks(st, sid) { return Math.max(1, STRUCT_T[sid] - (skill(st, 'building') ? 1 : 0)); }
@@ -690,6 +690,8 @@
     if (st.over) return;
     var cat = st.camp.catcher || 0, gar = st.camp.garden || 0, trp = st.camp.trap || 0;
     var pw = cat * (st.weather === 'rain' ? 3 : 1), pf = gar;
+    pw += (st.camp.well || 0) * 2;                       /* a well gives 2 water a night per level, rain or not */
+    if (st.fire) pf += (st.camp.smoker || 0);            /* a smokehouse needs the fire: 1 food a night per level */
     for (var t = 0; t < trp; t++) if (rnd(st) < (skill(st, 'trapping') ? 0.8 : 0.5)) pf += 1;
     if (st.fire) { if (count(st, 'wood') > 0) addItem(st, 'wood', -1); else { st.fire = false; log(st, 'sys', { vi: 'Lửa trại tắt vì hết gỗ.', en: 'The fire goes out, no wood left.' }); } }
     if (pw) addItem(st, 'water', pw);
@@ -699,7 +701,7 @@
     st.people.forEach(function (p) {
       if (fed && p.slept >= SLEEP_FULL) p.hp = clamp(p.hp + Math.max(1, Math.round((3 + shel * 2) * RECOVER)), 0, 100);
       p.en = clamp(p.en + 6, 0, 100);
-      p.mo = clamp(p.mo + (st.fire ? 1 : -1), 0, 100);
+      p.mo = clamp(p.mo + (st.fire ? 1 : -1) + (st.camp.beacon ? 1 : 0), 0, 100);
     });
     var tx = []; reap(st, tx); tx.forEach(function (x) { log(st, 'sys', x); });
     if (you(st).hp <= 0) { die(st, lackW ? cause : { vi: 'Bạn gục ngã vì kiệt sức và thiếu thốn.', en: 'You collapsed from exhaustion and want.' }); return; }
@@ -707,7 +709,7 @@
       var c = st.people[i];
       if (c.mo < 18 && rnd(st) < 0.35) { st.people.splice(i, 1); log(st, 'sys', { vi: c.nameVi + ' bỏ đi vì mất hy vọng.', en: c.nameEn + ' leaves, hope lost.' }); }
     }
-    if (st.mode === 'classic') st.rescueP += 6 + (st.fire ? 1 : 0) + (st.camp.tower || 0) * 2;
+    if (st.mode === 'classic') st.rescueP += 6 + (st.fire ? 1 : 0) + (st.camp.tower || 0) * 2 + (st.camp.beacon || 0);
     st.people.forEach(function (p) { p.pos = 0; p.slept = 0; p.plan = []; });
     st.sess = 0; st.running = false;
     st.day++; st.weather = rollWeather(st);
