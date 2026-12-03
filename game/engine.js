@@ -102,7 +102,10 @@
   function withRes(st, cost) { var r = reserved(st), n = {}; for (var k in cost) n[k] = cost[k] + (r[k] || 0); return n; }
   function queuedAll(st, a, arg) { var n = 0; st.people.forEach(function (p) { (p.plan || []).forEach(function (x) { if (x.a === a && x.arg === arg) n++; }); }); return n; }
   function genCrew(st, forceTrait) {
-    var names = D.names, taken = {}, ids = {}, free = [];
+    /* one region's names per run (older saves without one get a region the first time someone joins) */
+    var sets = D.nameSets || [], cur = sets.filter(function (s) { return s.id === st.nameSet; })[0];
+    if (!cur && sets.length) { cur = pick(st, sets); st.nameSet = cur.id; }
+    var names = cur ? { vi: cur.names, en: cur.names } : D.names, taken = {}, ids = {}, free = [];
     (st.people || []).forEach(function (p) { taken[p.nameVi] = 1; taken[p.nameEn] = 1; ids[p.id] = 1; });
     (st.namesSeen || []).forEach(function (n) { taken[n] = 1; });
     names.vi.forEach(function (n, k) { if (!taken[n] && !taken[names.en[k]]) free.push(k); });
@@ -171,6 +174,7 @@
       stats: { events: 0, built: 0, peakCrew: 1, learned: 0 } };
     var pool = D.scenarios.filter(function (s) { return !s.mode || s.mode === st.mode; });
     var sc = opt.scenId ? D.scenarios.filter(function (s) { return s.id === opt.scenId; })[0] : pick(st, pool);
+    if (D.nameSets && D.nameSets.length) st.nameSet = pick(st, D.nameSets).id;
     st.scenId = sc.id; st.locId = sc.loc; st.sev = sc.sev || 1; st.shelterMax = shelterMaxFor(sc);
     var me = mkPerson({ id: 'you', you: true, nameVi: 'Bạn', nameEn: 'You' });
     var s = sc.stats || {}; me.hp = clamp(100 + (s.hp || 0), 20, 100); me.en = clamp(100 + (s.en || 0), 20, 100); me.mo = clamp(70 + (s.mo || 0), 10, 100);

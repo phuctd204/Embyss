@@ -112,8 +112,9 @@ signalling, some that do not (found by chance), and 6 generic ones with no `loc`
 
 ## Names and backstories (scenarios.js)
 
-`D.names.vi` and `D.names.en` are parallel arrays (same index is the same person): 80 mixed first names, usable
-in both languages. `D.backstories.push({ vi, en })`: 24 one-sentence pasts that fit any trait ("Từng là thợ máy trên tàu hàng.").
+`D.nameSets` is 13 regions (`{ id, vi, en, names }`), 80 first names each in Latin letters, 1040 in all. A run picks one
+region (`st.nameSet`) and every newcomer takes a name from it, never repeating one in that run. `D.names.vi` and `D.names.en`
+are the flat lists of all of them. `D.backstories.push({ vi, en })`: 24 one-sentence pasts that fit any trait ("Từng là thợ máy trên tàu hàng.").
 
 ## Events
 
