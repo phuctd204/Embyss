@@ -66,4 +66,19 @@
   if (D.items.lantern) D.items.lantern.role = tx('Giữ trong túi: thám hiểm +1, và làm việc ban đêm không bị phạt khi không có lửa', 'Keep it in the bag: exploring +1, and no night penalty for working without a fire');
   if (D.items.binoculars) D.items.binoculars.role = tx('Giữ trong túi: thám hiểm +1; ở Classic mỗi đêm thêm 1 điểm tiến độ cứu hộ', 'Keep it in the bag: exploring +1; in Classic +1 rescue progress each night');
   if (D.items.shovel) D.items.shovel.role = tx('Giữ trong túi: tìm nước +1; có vườn thì mỗi đêm thêm 1 lương thực', 'Keep it in the bag: finding water +1; with a garden, 1 more food each night');
+
+  /* 5. Endless has no rescue to win, so everything that used to push rescue now builds the camp signal instead. Each night the signal may draw a
+     passing boat or traveller who leaves a small parcel (engine.js, signalNight), then it fades by half. Classic keeps its rescue progress. */
+  function suffix(o, vi, en) { if (o) { o.vi += vi; o.en += en; } }
+  /* flares have no other use outside the Classic signal action, so they can be fired from the bag in Endless */
+  if (D.items.flare) D.items.flare.use = { onlyMode: 'endless', signal: 3, t: 1, vi: 'Bắn lên trời: tín hiệu +3 (chỉ ở Endless)', en: 'Fire it skyward: signal +3 (Endless only)', text: tx('Pháo sáng vọt lên và nổ đỏ rực trên mặt biển.', 'The flare shot up and burst red over the sea.') };
+  ['radio', 'satphone', 'radio_log', 'old_newspaper', 'sea_chart', 'rescue_leaflet', 'shelter_map'].forEach(function (id) {
+    var u = D.items[id] && D.items[id].use; suffix(u, ' (Endless: +6 tinh thần và thêm tín hiệu)', ' (Endless: +6 morale and more signal)');
+  });
+  suffix(D.items.signalmirror && D.items.signalmirror.use, ' (Endless: tín hiệu thu hút tiếp tế)', ' (Endless: the signal draws supplies)');
+  suffix(D.items.binoculars && D.items.binoculars.role, '. Ở Endless: tín hiệu +1 mỗi đêm', '. In Endless: signal +1 each night');
+  suffix(D.structures.tower && D.structures.tower.d, ' Ở Endless: mỗi cấp thêm 1 tín hiệu mỗi đêm.', ' In Endless each level adds 1 signal a night.');
+  suffix(D.structures.beacon && D.structures.beacon.d, ' Ở Endless: mỗi cấp thêm 1 tín hiệu mỗi đêm.', ' In Endless each level adds 1 signal a night.');
+  suffix(D.skills && D.skills.navigation && D.skills.navigation.d, ' Ở Endless: mỗi chuyến thêm tín hiệu.', ' In Endless each trip adds signal.');
+  suffix(D.skills && D.skills.navigation && D.skills.navigation.d2, ' Ở Endless: mỗi chuyến thêm tín hiệu.', ' In Endless each trip adds signal.');
 })(typeof window !== 'undefined' ? window : globalThis);

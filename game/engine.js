@@ -510,7 +510,7 @@
     } else {
       var got = a === 'explore' ? exploreRoll(st, who) : gatherRoll(st, who, a), any = false;
       for (var g in got) { var n = addItem(st, g, got[g]); if (n) { delta['i:' + g] = n; any = true; } }
-      if (a === 'explore' && skill(st, 'navigation')) st.rescueP += 2 * skillLvl(st, 'navigation');
+      if (a === 'explore' && skill(st, 'navigation')) { if (st.mode === 'classic') st.rescueP += 2 * skillLvl(st, 'navigation'); else st.signal += skillLvl(st, 'navigation'); }
       text = any ? { vi: nm.vi + ' ' + MSG[a].vi, en: nm.en + ' ' + MSG[a].en } : { vi: nm.vi + ' ' + MSG.none.vi, en: nm.en + ' ' + MSG.none.en };
     }
     if (enUse > 0) { var e2 = enUse; who.en = clamp(who.en - e2, 0, 100); delta.en = (delta.en || 0) - e2; }
@@ -546,6 +546,7 @@
     if (!u || count(st, id) < 1) return { ok: false, why: { vi: 'Không có trong túi', en: 'Not in the bag' } };
     if (st.day < ITEM_DAY) return { ok: false, why: { vi: 'Dùng được từ ngày ' + ITEM_DAY, en: 'Usable from day ' + ITEM_DAY } };
     if (u.when === 'day' && st.sess !== 0) return { ok: false, why: { vi: 'Chỉ dùng được ban ngày', en: 'Only usable by day' } };
+    if (u.onlyMode && u.onlyMode !== st.mode) return { ok: false, why: { vi: 'Chỉ dùng được ở chế độ ' + (u.onlyMode === 'classic' ? 'Classic' : 'Endless'), en: 'Only usable in ' + (u.onlyMode === 'classic' ? 'Classic' : 'Endless') + ' mode' } };
     if (u.learn && skillLvl(st, u.learn) >= SKILL_MAX) return { ok: false, why: { vi: 'Đã thành thạo, sách không dạy thêm được', en: 'Already mastered: the book has nothing more to teach' } };
     if (u.lightFire && st.fire) return { ok: false, why: { vi: 'Lửa trại đang cháy', en: 'The campfire is already burning' } };
     if (u.needCamp) for (var c in u.needCamp) if ((st.camp[c] || 0) < u.needCamp[c]) return { ok: false, why: { vi: 'Cần ' + D.structures[c].vi.toLowerCase(), en: 'Needs a ' + D.structures[c].en.toLowerCase() } };
@@ -568,10 +569,10 @@
     }
     if (u.info) {
       if (st.mode === 'classic') st.rescueP += u.info;
-      else { who.mo = clamp(who.mo + 6, 0, 100); delta.mo = (delta.mo || 0) + 6; extra.push({ vi: 'Tin tức làm cả nhóm vững lòng hơn.', en: 'The news steadies the whole group.' }); }
+      else { who.mo = clamp(who.mo + 6, 0, 100); delta.mo = (delta.mo || 0) + 6; st.signal += Math.max(1, Math.floor(u.info / 6)); extra.push({ vi: 'Tin tức làm cả nhóm vững lòng hơn, và biết thêm nơi có thể gọi người qua.', en: 'The news steadies the whole group and shows where passers-by might be called.' }); }
     }
     if (u.fx) applyFx(st, u.fx, { who: who }, delta);
-    if (u.signal && st.mode === 'classic') { st.signal += u.signal; st.rescueP += 5 * u.signal; }
+    if (u.signal) { st.signal += u.signal; if (st.mode === 'classic') st.rescueP += 5 * u.signal; else extra.push({ vi: 'Tín hiệu của trại mạnh lên.', en: 'The camp signal grows stronger.' }); }
     if (u.lightFire) { st.fire = true; if (!st.camp.fire) st.camp.fire = 1; extra.push({ vi: 'Lửa trại cháy trở lại.', en: 'The campfire burns again.' }); }
     if (u.loot) {
       var drop = wpick(st, u.loot, function (x) { return x.w === undefined ? 1 : x.w; });
@@ -729,6 +730,7 @@
       if (c.mo < 18 && rnd(st) < 0.35) { st.people.splice(i, 1); log(st, 'sys', { vi: c.nameVi + ' bỏ đi vì mất hy vọng.', en: c.nameEn + ' leaves, hope lost.' }); }
     }
     if (st.mode === 'classic') st.rescueP += 6 + (st.fire ? 1 : 0) + (st.camp.tower || 0) * 2 + (st.camp.beacon || 0) + (count(st, 'binoculars') ? 1 : 0);
+    if (st.mode !== 'classic') signalNight(st);
     st.people.forEach(function (p) { p.pos = 0; p.slept = 0; p.plan = []; });
     st.sess = 0; st.running = false;
     st.day++; st.weather = rollWeather(st);
@@ -741,6 +743,21 @@
       var ev = D.events.filter(function (e) { return e.id === due.id; })[0];
       if (ev) { var l = launchEvent(st, ev, you(st)); if (l.auto) { var rt = l.res.text || { vi: '', en: '' }; log(st, 'evt', { vi: (l.event.text.vi + ' ' + rt.vi).trim(), en: (l.event.text.en + ' ' + rt.en).trim() }, l.res.delta, you(st)); } }
     }
+  }
+  /* Endless has no rescue to win. The signal (smoke, flares, towers, beacons, news) instead draws passing boats and travellers:
+     every night it may bring a small parcel of supplies, then it fades by half. */
+  var DROP = [{ item: 'water', w: 3, q: [2, 3] }, { item: 'food', w: 3, q: [2, 3] }, { item: 'bandage', w: 1.5, q: [1, 2] }, { item: 'medicine', w: 0.6, q: 1 }, { item: 'rope', w: 1.5, q: [1, 2] }, { item: 'cloth', w: 1, q: [1, 2] }, { item: 'seeds', w: 0.5, q: 1 }];
+  function signalNight(st) {
+    st.signal = (st.signal || 0) + (st.camp.tower || 0) + (st.camp.beacon || 0) + (count(st, 'binoculars') ? 1 : 0) + (st.fire ? 1 : 0);
+    var ready = st.day - (st.lastDrop || 0) >= 3;
+    if (st.signal > 0 && ready && rnd(st) < Math.min(0.45, st.signal * 0.06)) {
+      var got = {}, delta = {}, names = [];
+      for (var k = 0; k < 2; k++) { var d = wpick(st, DROP, function (x) { return x.w; }); if (d && D.items[d.item]) { var n = addItem(st, d.item, amt(st, d.q)); if (n) { delta['i:' + d.item] = (delta['i:' + d.item] || 0) + n; got[d.item] = 1; } } }
+      st.lastDrop = st.day;
+      var ids = Object.keys(got);
+      if (ids.length) log(st, 'sys', { vi: 'Đêm qua có người thấy tín hiệu của trại và để lại một kiện hàng trên bờ: ' + ids.map(function (i) { return D.items[i].vi.toLowerCase(); }).join(', ') + '.', en: 'Last night someone saw the camp signal and left a parcel on the shore: ' + ids.map(function (i) { return D.items[i].en.toLowerCase(); }).join(', ') + '.' }, delta);
+    }
+    st.signal = Math.floor(st.signal / 2);
   }
   function win(st) {
     var cands = D.rescues.filter(function (r) { return condOkRescue(st, r); });

@@ -661,7 +661,7 @@
     opts: [
       P('Tin họ và đốt lửa báo hiệu', 'Believe them and light a signal fire', [
         O(2, 'Lửa cháy rất lâu. Không có gì hiện ra, nhưng cả nhóm thấy mình chưa bị bỏ quên.', 'The fire burned for a long time. Nothing appeared, but the group felt not forgotten.', { items: { wood: -3 }, stats: { mo: 6 }, signal: 1 }),
-        O(1, 'Một vệt khói được ai đó trên biển nhìn thấy. Cứu hộ có thể đến sớm hơn.', 'A smoke trail was seen by someone at sea. Rescue might come sooner.', { items: { wood: -3 }, stats: { mo: 8 }, signal: 2, rescue: -1 })
+        O(1, 'Một vệt khói được ai đó trên biển nhìn thấy. Có thể sẽ có người ghé qua.', 'A smoke trail was seen by someone at sea. Someone may yet come by.', { items: { wood: -3 }, stats: { mo: 8 }, signal: 2, rescue: -1 })
       ], { need: { items: { wood: 3 } } }),
       P('Lắng nghe cùng họ một lúc', 'Listen along with them for a while', [O(2, 'Cả nhóm im lặng. Rồi chỉ còn tiếng gió. Nhưng không ai nói họ nghe nhầm.', 'The group fell silent. Then only wind. But no one said they had heard wrong.', { stats: { mo: 3 } })]),
       P('Nói đó có lẽ là gió', 'Say it was probably the wind', [O(1, '{crew} cúi đầu. {Who} thấy hối hận ngay lập tức.', '{crew} lowered their head. {Who} regretted it at once.', { stats: { mo: -6 } })])
