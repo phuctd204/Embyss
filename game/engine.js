@@ -417,7 +417,8 @@
     if (kind === 'food' && skill(st, 'fishing') && (tags.indexOf('coast') >= 0 || tags.indexOf('wet') >= 0 || tags.indexOf('island') >= 0)) bonus += 1;
     if (kind === 'food' && skill(st, 'hunting')) bonus += 1;
     if (who.en < 20) bonus -= 1;
-    if (night(who) && !st.fire) bonus -= 1;
+    if (kind === 'food' && count(st, 'fishline') && (tags.indexOf('coast') >= 0 || tags.indexOf('wet') >= 0 || tags.indexOf('island') >= 0)) bonus += 1;   /* a fishing line adds to whatever else you carry */
+    if (night(who) && !st.fire && !count(st, 'lantern')) bonus -= 1;   /* a lantern lights the work when there is no fire */
     for (var t = 0; t < tries; t++) {
       var e = wpick(st, tbl, function (x) { return x.w === undefined ? 1 : x.w; });
       if (!e) continue;
@@ -690,6 +691,7 @@
     if (st.over) return;
     var cat = st.camp.catcher || 0, gar = st.camp.garden || 0, trp = st.camp.trap || 0;
     var pw = cat * (st.weather === 'rain' ? 3 : 1), pf = gar;
+    if (gar && count(st, 'shovel')) pf += 1;                 /* a shovel turns the garden's soil: 1 more food a night */
     pw += (st.camp.well || 0) * 2;                       /* a well gives 2 water a night per level, rain or not */
     if (st.fire) pf += (st.camp.smoker || 0);            /* a smokehouse needs the fire: 1 food a night per level */
     for (var t = 0; t < trp; t++) if (rnd(st) < (skill(st, 'trapping') ? 0.8 : 0.5)) pf += 1;
@@ -709,7 +711,7 @@
       var c = st.people[i];
       if (c.mo < 18 && rnd(st) < 0.35) { st.people.splice(i, 1); log(st, 'sys', { vi: c.nameVi + ' bỏ đi vì mất hy vọng.', en: c.nameEn + ' leaves, hope lost.' }); }
     }
-    if (st.mode === 'classic') st.rescueP += 6 + (st.fire ? 1 : 0) + (st.camp.tower || 0) * 2 + (st.camp.beacon || 0);
+    if (st.mode === 'classic') st.rescueP += 6 + (st.fire ? 1 : 0) + (st.camp.tower || 0) * 2 + (st.camp.beacon || 0) + (count(st, 'binoculars') ? 1 : 0);
     st.people.forEach(function (p) { p.pos = 0; p.slept = 0; p.plan = []; });
     st.sess = 0; st.running = false;
     st.day++; st.weather = rollWeather(st);

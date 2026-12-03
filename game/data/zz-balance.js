@@ -55,4 +55,15 @@
    ['desert', 'explore', 'waterfilter', 0.1], ['ruins', 'explore', 'waterfilter', 0.15], ['swamp', 'explore', 'trapcage', 0.2], ['canyon', 'explore', 'trapcage', 0.15]].forEach(function (a) {
     var g = D.locations[a[0]] && D.locations[a[0]].gather[a[1]]; if (g && !g.some(function (r) { return r.item === a[2]; })) g.push({ item: a[2], q: 1, w: a[3] });
   });
+
+  /* 4. one-of-a-kind roles for items that duplicated each other (the bonus of items is the highest one carried, so equal bonuses were wasted) */
+  /* herb dressings are now their own, stronger dressing instead of a second way to get plain bandages */
+  D.items.herbdressing = { cat: 'medicine', icon: 'leaf', vi: 'Băng thảo dược', en: 'Herb dressing', use: { stats: { hp: 25 }, vi: 'Hồi 25 máu', en: 'Restores 25 health' } };
+  D.recipes.forEach(function (r) { if (r.id === 'herbbandage') { r.out = { herbdressing: 2 }; r.vi = 'Băng thảo dược'; r.en = 'Wrap herb dressings'; } });
+  /* fishing line: +1 food on top of any other tool, at the water (coast, wet, island places) */
+  if (D.items.fishline) { delete D.items.fishline.bonus; D.items.fishline.role = tx('Giữ trong túi: ở nơi có nước, tìm thức ăn +1 (cộng thêm với dụng cụ khác)', 'Keep it in the bag: at the water, foraging +1 (adds to any other tool)'); }
+  /* lantern: no night penalty for working without a fire. binoculars: spot rescuers, Classic +1 progress a night. shovel: +1 food a night from a garden */
+  if (D.items.lantern) D.items.lantern.role = tx('Giữ trong túi: thám hiểm +1, và làm việc ban đêm không bị phạt khi không có lửa', 'Keep it in the bag: exploring +1, and no night penalty for working without a fire');
+  if (D.items.binoculars) D.items.binoculars.role = tx('Giữ trong túi: thám hiểm +1; ở Classic mỗi đêm thêm 1 điểm tiến độ cứu hộ', 'Keep it in the bag: exploring +1; in Classic +1 rescue progress each night');
+  if (D.items.shovel) D.items.shovel.role = tx('Giữ trong túi: tìm nước +1; có vườn thì mỗi đêm thêm 1 lương thực', 'Keep it in the bag: finding water +1; with a garden, 1 more food each night');
 })(typeof window !== 'undefined' ? window : globalThis);

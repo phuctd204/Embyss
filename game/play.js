@@ -344,9 +344,16 @@
     if (D.recipes.some(function (r) { return r.out && r.out[id]; })) list.push(L(S.craftedBy));
     return list;
   }
+  /* a line for tools whose only effect is a bonus carried in the bag */
+  function bonusLine(it) {
+    var N = { food: { vi: 'tìm thức ăn', en: 'foraging' }, water: { vi: 'tìm nước', en: 'finding water' }, mat: { vi: 'thu vật liệu', en: 'gathering materials' }, explore: { vi: 'thám hiểm', en: 'exploring' } }, p = [];
+    for (var k in (it.bonus || {})) if (N[k]) p.push(L(N[k]) + ' +' + it.bonus[k]);
+    if (it.weapon) p.push(Lg.get() === 'en' ? 'weapon ' + it.weapon : 'vũ khí cấp ' + it.weapon);
+    return (Lg.get() === 'en' ? 'Keep it in the bag: ' : 'Giữ trong túi: ') + p.join(', ');
+  }
   function tipText(id) {
     var it = D.items[id], src = sourcesOf(id), out = L(it);
-    if (it.use) out += '\n' + L(it.use); else if (it.role) out += '\n' + L(it.role);
+    if (it.use) out += '\n' + L(it.use); else if (it.role) out += '\n' + L(it.role); else if (it.bonus || it.weapon) out += '\n' + bonusLine(it);
     out += '\n' + (src.length ? L(S.foundBy) + ': ' + src.join(', ') : L(S.notFound));
     return out;
   }
