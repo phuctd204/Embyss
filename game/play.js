@@ -28,6 +28,7 @@
   var hrs = function (b) { return (b * 2) + ' ' + L(S.hrs); };
 
   var S = {
+    sfxT: { vi: 'Hiệu ứng âm thanh', en: 'Sound effects' },
     musicT: { vi: 'Nhạc nền', en: 'Music' }, musicOn: { vi: 'Bật nhạc', en: 'Music on' }, musicOff: { vi: 'Tắt nhạc', en: 'Music off' }, volume: { vi: 'Âm lượng', en: 'Volume' }, nowPlaying: { vi: 'Đang phát theo địa điểm', en: 'Playing for the place' }, musicIdle: { vi: 'Nhạc sẽ phát khi bạn vào một ván.', en: 'Music plays once you are in a run.' }, musicBlocked: { vi: 'Trình duyệt chặn tự phát: bấm vào trang một lần để nghe nhạc.', en: 'The browser blocked autoplay: click the page once to hear the music.' },
     histTitle: { vi: 'Lịch sử ván chơi', en: 'Run history' }, bestTitle: { vi: 'Thành tích tốt nhất', en: 'Best runs' }, recentTitle: { vi: 'Gần đây', en: 'Recent' },
     bestClassic: { vi: 'Classic, được cứu sớm nhất', en: 'Classic, rescued soonest' }, bestEndless: { vi: 'Endless, sống lâu nhất', en: 'Endless, longest survived' },
@@ -163,6 +164,8 @@
   /* a browser only lets sound start after a click: the first click anywhere starts the track that was blocked */
   document.addEventListener('pointerdown', function () { if (blocked && audio && music.on) { audio.volume = music.vol; playAudio(); } }, true);
   document.addEventListener('input', function (e) {
+    var q = e.target && e.target.closest && e.target.closest('[data-sfxvol]');
+    if (q) { window.EmbyssSfx.setVol(parseInt(q.value, 10) / 100); var so = document.getElementById('sfxout'); if (so) so.textContent = Math.round(window.EmbyssSfx.vol() * 100) + '%'; return; }
     var r = e.target && e.target.closest && e.target.closest('[data-vol]'); if (!r) return;
     music.vol = Math.max(0, Math.min(1, parseInt(r.value, 10) / 100)); saveMusic();
     if (audio) { clearInterval(fadeT); audio.volume = music.vol; }
@@ -535,6 +538,8 @@
     return '<section class="musicbox"><h3 class="label">' + ic('music', 16) + esc(L(S.musicT)) + '</h3>' +
       '<div class="musicrow"><button class="btn btn--secondary btn--sm" type="button" data-do="musictoggle" aria-pressed="' + on + '">' + ic(on ? 'volume-2' : 'volume-x', 16) + esc(L(on ? S.musicOff : S.musicOn)) + '</button>' +
       '<label class="vol"><span>' + esc(L(S.volume)) + '</span><input type="range" min="0" max="100" step="1" value="' + Math.round(music.vol * 100) + '" data-vol aria-label="' + esc(L(S.volume)) + '"><output id="volout">' + Math.round(music.vol * 100) + '%</output></label></div>' +
+      '<div class="musicrow musicrow--sfx"><span class="vol__name">' + ic('volume-2', 16) + esc(L(S.sfxT)) + '</span>' +
+      '<label class="vol"><span>' + esc(L(S.volume)) + '</span><input type="range" min="0" max="100" step="1" value="' + Math.round(window.EmbyssSfx.vol() * 100) + '" data-sfxvol aria-label="' + esc(L(S.sfxT)) + '"><output id="sfxout">' + Math.round(window.EmbyssSfx.vol() * 100) + '%</output></label></div>' +
       '<p class="musicnote">' + esc(lc ? L(S.nowPlaying) + ': ' + lc : L(S.musicIdle)) + (blocked && on && lc ? ' ' + esc(L(S.musicBlocked)) : '') + '</p></section>';
   }
   function menuSheet() {

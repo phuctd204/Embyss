@@ -3,11 +3,13 @@
    and a hammer-on-anvil sound for building and crafting. */
 (function () {
   'use strict';
-  var ctx = null, master = null;
+  var KEY = 'embyss.sfx.v1', ctx = null, master = null;
+  var vol = (function () { try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); return typeof o.vol === 'number' ? Math.max(0, Math.min(1, o.vol)) : 0.7; } catch (e) { return 0.7; } })();
+  function level() { return vol * vol * 0.9; }   /* squared, so the slider feels even to the ear */
   function ac() {
     if (!ctx) {
       var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
-      try { ctx = new C(); master = ctx.createGain(); master.gain.value = 0.55; master.connect(ctx.destination); } catch (e) { ctx = null; return null; }
+      try { ctx = new C(); master = ctx.createGain(); master.gain.value = level(); master.connect(ctx.destination); } catch (e) { ctx = null; return null; }
     }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
@@ -47,6 +49,13 @@
         [1, 2.76, 5.4, 8.93].forEach(function (m, k) { tone(c, t, 880 * m * (1 + i * 0.012), 0, 'sine', (0.2 / (k + 1)) * v, 0.5 - k * 0.08); });   /* the ring */
       });
     }
+  };
+  SFX.vol = function () { return vol; };
+  var prev = null;
+  SFX.setVol = function (v) {
+    vol = Math.max(0, Math.min(1, v)); try { localStorage.setItem(KEY, JSON.stringify({ vol: vol })); } catch (e) {}
+    if (master) master.gain.value = level();
+    clearTimeout(prev); prev = setTimeout(function () { if (vol > 0) SFX.click(); }, 120);   /* a click to hear the new level */
   };
   window.EmbyssSfx = SFX;
 
