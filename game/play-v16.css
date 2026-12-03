@@ -11,6 +11,13 @@ body.app[data-time="day"] .musicbox { background: color-mix(in oklab, var(--c-wa
 body.app[data-time="day"] .musicbox .label, body.app[data-time="day"] .musicbox .musicnote, body.app[data-time="day"] .musicbox .vol span { color: #4a4b4d; }
 body.app[data-time="day"] .musicbox .btn--secondary { background: #fff; color: #18191b; }
 body.app[data-time="day"] .vol output { color: #18191b; }
-.musicrow--sfx { padding-top: var(--s-2); border-top: 1px solid color-mix(in oklab, currentColor 12%, transparent); }
-.vol__name { display: inline-flex; align-items: center; gap: var(--s-2); font-size: var(--t-small); font-weight: 500; flex: 0 0 auto; }
-body.app[data-time="day"] .vol__name { color: #18191b; }
+/* both audio rows share one grid: same button width, same label, same slider length, same percent column */
+.arow { display: grid; gap: var(--s-2); }
+.arow + .arow { padding-top: var(--s-3); border-top: 1px solid color-mix(in oklab, currentColor 12%, transparent); }
+.arow .musicrow { display: grid; grid-template-columns: 9.5rem 5rem minmax(0, 1fr) 3.6ch; align-items: center; gap: var(--s-3); }
+.arow .musicrow .btn { width: 100%; justify-content: center; }
+.arow .vol { display: contents; }
+.arow .vol span { white-space: nowrap; }
+.arow .vol input[type="range"] { width: 100%; min-width: 0; }
+.arow .vol output { text-align: right; }
+@media (max-width: 480px) { .arow .musicrow { grid-template-columns: minmax(0, 1fr) 3.6ch; } .arow .musicrow .btn { grid-column: 1 / -1; } .arow .vol span { display: none; } }

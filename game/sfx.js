@@ -4,12 +4,14 @@
 (function () {
   'use strict';
   var KEY = 'embyss.sfx.v1', ctx = null, master = null;
-  var vol = (function () { try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); return typeof o.vol === 'number' ? Math.max(0, Math.min(1, o.vol)) : 0.7; } catch (e) { return 0.7; } })();
-  function level() { return vol * vol * 0.9; }   /* squared, so the slider feels even to the ear */
+  var saved = (function () { try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); return { vol: typeof o.vol === 'number' ? Math.max(0, Math.min(1, o.vol)) : 0.7, on: o.on !== false }; } catch (e) { return { vol: 0.7, on: true }; } })();
+  var vol = saved.vol, enabled = saved.on;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ vol: vol, on: enabled })); } catch (e) {} }
+  function level() { return vol * vol * 0.9 * 1.75; }   /* squared, so the slider feels even to the ear */
   function ac() {
     if (!ctx) {
       var C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
-      try { ctx = new C(); master = ctx.createGain(); master.gain.value = level(); master.connect(ctx.destination); } catch (e) { ctx = null; return null; }
+      try { ctx = new C(); master = ctx.createGain(); master.gain.value = level(); var lim = ctx.createDynamicsCompressor(); lim.threshold.value = -8; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.002; lim.release.value = 0.12; master.connect(lim); lim.connect(ctx.destination); } catch (e) { ctx = null; return null; }
     }
     if (ctx.state === 'suspended') ctx.resume();
     return ctx;
@@ -34,14 +36,14 @@
 
   var SFX = {
     /* any button: a short, soft wooden tick */
-    click: function () { var c = ac(); if (!c || !gate('click', 40)) return; var t = c.currentTime; tone(c, t, 520, 300, 'triangle', 0.22, 0.07); burst(c, t, 'bandpass', 2200, 1.2, 0.12, 0.03); },
+    click: function (force) { var c = (enabled || force) && ac(); if (!c || !gate('click', 40)) return; var t = c.currentTime; tone(c, t, 520, 300, 'triangle', 0.22, 0.07); burst(c, t, 'bandpass', 2200, 1.2, 0.12, 0.03); },
     /* the bag: cloth and leather, a rustle that rises, then a buckle click */
-    bag: function () { var c = ac(); if (!c || !gate('bag', 120)) return; var t = c.currentTime; burst(c, t, 'bandpass', 500, 0.8, 0.5, 0.28, 2400); burst(c, t + 0.14, 'highpass', 3500, 0.7, 0.14, 0.05); tone(c, t + 0.2, 180, 110, 'sine', 0.22, 0.1); },
+    bag: function () { var c = enabled && ac(); if (!c || !gate('bag', 120)) return; var t = c.currentTime; burst(c, t, 'bandpass', 500, 0.8, 0.5, 0.28, 2400); burst(c, t + 0.14, 'highpass', 3500, 0.7, 0.14, 0.05); tone(c, t + 0.2, 180, 110, 'sine', 0.22, 0.1); },
     /* a compartment of the bag: a small zip / flap */
-    compartment: function () { var c = ac(); if (!c || !gate('comp', 80)) return; var t = c.currentTime; burst(c, t, 'bandpass', 1400, 2, 0.32, 0.12, 3600); tone(c, t + 0.07, 260, 200, 'square', 0.05, 0.05); },
+    compartment: function () { var c = enabled && ac(); if (!c || !gate('comp', 80)) return; var t = c.currentTime; burst(c, t, 'bandpass', 1400, 2, 0.32, 0.12, 3600); tone(c, t + 0.07, 260, 200, 'square', 0.05, 0.05); },
     /* building: hammer on an anvil, three strikes with a ring of inharmonic metal partials */
     build: function () {
-      var c = ac(); if (!c || !gate('build', 400)) return; var t0 = c.currentTime + 0.01;
+      var c = enabled && ac(); if (!c || !gate('build', 400)) return; var t0 = c.currentTime + 0.01;
       [0, 0.26, 0.5].forEach(function (dt, i) {
         var t = t0 + dt, v = i === 2 ? 1 : 0.8;
         tone(c, t, 150, 70, 'sine', 0.55 * v, 0.14);                       /* the thud of the blow */
@@ -53,10 +55,12 @@
   SFX.vol = function () { return vol; };
   var prev = null;
   SFX.setVol = function (v) {
-    vol = Math.max(0, Math.min(1, v)); try { localStorage.setItem(KEY, JSON.stringify({ vol: vol })); } catch (e) {}
+    vol = Math.max(0, Math.min(1, v)); save();
     if (master) master.gain.value = level();
-    clearTimeout(prev); prev = setTimeout(function () { if (vol > 0) SFX.click(); }, 120);   /* a click to hear the new level */
+    clearTimeout(prev); prev = setTimeout(function () { if (vol > 0 && enabled) SFX.click(); }, 120);   /* a click to hear the new level */
   };
+  SFX.on = function () { return enabled; };
+  SFX.setOn = function (v) { enabled = !!v; save(); if (enabled) { var c = ac(); if (c) SFX.click(true); } };
   window.EmbyssSfx = SFX;
 
   document.addEventListener('click', function (e) {

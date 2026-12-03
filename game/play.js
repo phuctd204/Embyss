@@ -28,6 +28,7 @@
   var hrs = function (b) { return (b * 2) + ' ' + L(S.hrs); };
 
   var S = {
+    sfxOn: { vi: 'Bật hiệu ứng', en: 'Effects on' }, sfxOff: { vi: 'Tắt hiệu ứng', en: 'Effects off' },
     sfxT: { vi: 'Hiệu ứng âm thanh', en: 'Sound effects' },
     musicT: { vi: 'Nhạc nền', en: 'Music' }, musicOn: { vi: 'Bật nhạc', en: 'Music on' }, musicOff: { vi: 'Tắt nhạc', en: 'Music off' }, volume: { vi: 'Âm lượng', en: 'Volume' }, nowPlaying: { vi: 'Đang phát theo địa điểm', en: 'Playing for the place' }, musicIdle: { vi: 'Nhạc sẽ phát khi bạn vào một ván.', en: 'Music plays once you are in a run.' }, musicBlocked: { vi: 'Trình duyệt chặn tự phát: bấm vào trang một lần để nghe nhạc.', en: 'The browser blocked autoplay: click the page once to hear the music.' },
     histTitle: { vi: 'Lịch sử ván chơi', en: 'Run history' }, bestTitle: { vi: 'Thành tích tốt nhất', en: 'Best runs' }, recentTitle: { vi: 'Gần đây', en: 'Recent' },
@@ -533,13 +534,17 @@
     });
     openSheet(sheetHead(L(S.useTitle)) + '<div class="useitem" data-c="' + (CAT_C[it.cat] || 'neutral') + '">' + ic(it.icon, 32) + '<div><h3>' + esc(L(it)) + ' <span class="num">×' + E.count(st, id) + '</span></h3><p>' + esc(L(u)) + '</p></div></div><p class="label">' + esc(L(S.useFor)) + '</p><div class="opts">' + rows + '</div>');
   }
+  function audioRow(icon, title, on, btnLabel, toggle, rangeAttr, outId, vol) {
+    var pc = Math.round(vol * 100);
+    return '<div class="arow"><h3 class="label">' + ic(icon, 16) + esc(title) + '</h3><div class="musicrow">' +
+      '<button class="btn btn--secondary btn--sm" type="button" data-do="' + toggle + '" aria-pressed="' + on + '">' + ic(on ? 'volume-2' : 'volume-x', 16) + esc(btnLabel) + '</button>' +
+      '<label class="vol"><span>' + esc(L(S.volume)) + '</span><input type="range" min="0" max="100" step="1" value="' + pc + '" ' + rangeAttr + ' aria-label="' + esc(title) + ' - ' + esc(L(S.volume)) + '"><output id="' + outId + '">' + pc + '%</output></label></div></div>';
+  }
   function musicHtml() {
-    var lc = st && wantedTrack() ? L(E.loc(st)) : '', on = music.on;
-    return '<section class="musicbox"><h3 class="label">' + ic('music', 16) + esc(L(S.musicT)) + '</h3>' +
-      '<div class="musicrow"><button class="btn btn--secondary btn--sm" type="button" data-do="musictoggle" aria-pressed="' + on + '">' + ic(on ? 'volume-2' : 'volume-x', 16) + esc(L(on ? S.musicOff : S.musicOn)) + '</button>' +
-      '<label class="vol"><span>' + esc(L(S.volume)) + '</span><input type="range" min="0" max="100" step="1" value="' + Math.round(music.vol * 100) + '" data-vol aria-label="' + esc(L(S.volume)) + '"><output id="volout">' + Math.round(music.vol * 100) + '%</output></label></div>' +
-      '<div class="musicrow musicrow--sfx"><span class="vol__name">' + ic('volume-2', 16) + esc(L(S.sfxT)) + '</span>' +
-      '<label class="vol"><span>' + esc(L(S.volume)) + '</span><input type="range" min="0" max="100" step="1" value="' + Math.round(window.EmbyssSfx.vol() * 100) + '" data-sfxvol aria-label="' + esc(L(S.sfxT)) + '"><output id="sfxout">' + Math.round(window.EmbyssSfx.vol() * 100) + '%</output></label></div>' +
+    var lc = st && wantedTrack() ? L(E.loc(st)) : '', on = music.on, fx = window.EmbyssSfx;
+    return '<section class="musicbox">' +
+      audioRow('music', L(S.musicT), on, L(on ? S.musicOff : S.musicOn), 'musictoggle', 'data-vol', 'volout', music.vol) +
+      audioRow('zap', L(S.sfxT), fx.on(), L(fx.on() ? S.sfxOff : S.sfxOn), 'sfxtoggle', 'data-sfxvol', 'sfxout', fx.vol()) +
       '<p class="musicnote">' + esc(lc ? L(S.nowPlaying) + ': ' + lc : L(S.musicIdle)) + (blocked && on && lc ? ' ' + esc(L(S.musicBlocked)) : '') + '</p></section>';
   }
   function menuSheet() {
@@ -609,6 +614,7 @@
     if (d === 'begin') { view = 'play'; render(); }
     else if (d === 'confirm') { if (runEngine(function () { return E.confirm(st); })) { tab = 'act'; sel = 'you'; after(); } }
     else if (d === 'skipplay') { queue = []; finishPlayback(); }
+    else if (d === 'sfxtoggle') { window.EmbyssSfx.setOn(!window.EmbyssSfx.on()); menuSheet(); }
     else if (d === 'musictoggle') { music.on = !music.on; saveMusic(); syncMusic(); menuSheet(); }
     else if (d === 'bagtoggle') { if (bagOpen) closeBag(); else bagOpen = true; render(); }
     else if (d === 'repeat') { E.repeatLast(st, selPerson().id); after(); }
