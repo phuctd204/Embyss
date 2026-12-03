@@ -186,3 +186,11 @@ Loaded last. Rewrites the `mat` gather tables, adds the structures `well`, `smok
 - Each shelter level needs for a building (`SHELTER_REQ`): catcher and trap 1, garden and well 2, workshop, palisade and smoker 3, tower 4, beacon 5. Fire needs none.
 - The store holds food and water together (10 + 6 per level) and raw materials (30 + 15 per level); gear is unlimited. A full store blocks gathering that kind of item, and anything gained from events past the cap is left behind. The starting kit is never trimmed.
 - In Classic every place can raise the shelter to level 5.
+
+## Workshop, campfire, tower and beacon (zz-balance.js, engine.js)
+
+- Workshop recipes use `need: { workshop: n }` (level n or more): level 1 has 12, level 2 adds 7, level 3 adds 8. New items: `cookpot`, `storecrate`, `still`, `crossbow`, `signallamp`; the rest were existing items that had no recipe.
+- Campfire: every night it spends food (1 per two people, if the fire still burns and the food is there) and gives each person 2 health, 3 energy and 2 morale per fire level (levels above 5 count as 5; a cooking pot counts as one more level). Energy from rest and sleep is 15% lower (`EN_REST`).
+- Tower: each level makes events with `attack: true` 12% less likely (down to 40%) and takes 5% off attack damage; from level 2 exploring gets an extra find roll.
+- Beacon: +1 morale a night per level (up to 3), people give up hope 25% less often per level, and events that bring a newcomer are 25% more likely per level (when there is room).
+- `storecrate` in the bag (up to 3) adds 6 to the food store and 12 to the materials store.

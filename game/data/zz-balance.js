@@ -84,4 +84,39 @@
 
   /* 6. the shelter is the camp's floor space: its level sets the group size (4 at most), which buildings can be put up, and how much the store holds */
   D.structures.shelter.d = tx('Ngủ hồi thêm sức, giảm hại thời tiết. Mỗi cấp: +1 chỗ (nhóm tối đa 4 người), mở khóa thêm công trình, kho thực phẩm +6 và nguyên liệu +15.', 'Better sleep, less weather damage. Each level: +1 room (the group is 4 at most), unlocks more buildings, and the food store grows by 6 and the materials store by 15.');
+
+  /* 7. workshop recipes at every level, new camp functions for the fire, tower and beacon */
+  D.items.cookpot = { cat: 'tool', icon: 'utensils', vi: 'Nồi nấu', en: 'Cooking pot', role: tx('Giữ trong túi: bữa tối bên bếp lửa tính như lửa trại cao hơn 1 cấp', 'Keep it in the bag: the supper by the fire counts as one fire level higher') };
+  D.items.storecrate = { cat: 'tool', icon: 'package', vi: 'Thùng chứa kín', en: 'Sealed storage crate', role: tx('Giữ trong túi (tối đa 3 thùng): mỗi thùng thêm 6 chỗ thực phẩm và 12 chỗ nguyên liệu', 'Keep it in the bag (3 at most): each crate adds room for 6 food and 12 materials') };
+  D.items.still = { cat: 'tool', icon: 'droplets', vi: 'Bình chưng cất', en: 'Water still', bonus: { water: 3 }, role: tx('Giữ trong túi: tìm nước +3 (tốt hơn bộ lọc nước)', 'Keep it in the bag: finding water +3 (better than the filter)') };
+  D.items.crossbow = { cat: 'weapon', icon: 'crosshair', vi: 'Nỏ', en: 'Crossbow', weapon: 4, bonus: { food: 1 }, role: tx('Giữ trong túi: vũ khí mạnh nhất (4), bớt nhiều sát thương khi bị tấn công; tìm thức ăn +1', 'Keep it in the bag: the strongest weapon (4), takes more damage out of attacks; foraging +1') };
+  D.items.signallamp = { cat: 'signal', icon: 'lamp', vi: 'Đèn tín hiệu', en: 'Signal lamp',
+    use: { cost: { fuel: 1 }, keep: true, signal: 2, t: 1, vi: 'Cần 1 nhiên liệu: chớp đèn ra biển, tín hiệu +2', en: 'Costs 1 fuel: flash the lamp out to sea, signal +2', text: tx('Bạn chớp đèn theo nhịp ba ngắn ba dài ra phía biển.', 'You flash the lamp in the old pattern, three short and three long, towards the sea.') } };
+
+  function rec2(id, out, inn, vi, en, lv) { D.recipes.push({ id: id, out: out, in: inn, vi: vi, en: en, need: { workshop: lv } }); }
+  /* level 1 */
+  rec2('flint', { flint: 1 }, { stone: 2, scrap: 1 }, 'Đập đá lửa', 'Strike a flint', 1);
+  rec2('map', { map: 1 }, { cloth: 2, fiber: 1 }, 'Vẽ bản đồ khu vực', 'Draw a map of the area', 1);
+  rec2('lifejacket', { lifejacket: 1 }, { cloth: 3, rope: 1, fiber: 1 }, 'May áo phao', 'Sew a life jacket', 1);
+  rec2('cookpot', { cookpot: 1 }, { scrap: 2, stone: 1 }, 'Gò nồi nấu', 'Hammer a cooking pot', 1);
+  /* level 2 */
+  rec2('compass', { compass: 1 }, { scrap: 2, wire: 1, stone: 1 }, 'Lắp la bàn', 'Assemble a compass', 2);
+  rec2('wire', { wire: 2 }, { scrap: 3 }, 'Kéo dây điện', 'Draw electrical wire', 2);
+  rec2('fuel', { fuel: 1 }, { wood: 3, scrap: 1 }, 'Chưng cất nhiên liệu', 'Distil fuel', 2);
+  rec2('antidote', { antidote: 1 }, { herbs: 3, water: 1 }, 'Điều chế thuốc giải độc', 'Prepare an antidote', 2);
+  rec2('storecrate', { storecrate: 1 }, { wood: 4, scrap: 2, rope: 1 }, 'Đóng thùng chứa kín', 'Build a sealed crate', 2);
+  /* level 3 */
+  rec2('radio', { radio: 1 }, { scrap: 3, wire: 2, battery: 1 }, 'Lắp radio', 'Build a radio', 3);
+  rec2('firstaid', { firstaid: 1 }, { bandage: 2, medicine: 1, cloth: 1 }, 'Ghép túi sơ cứu', 'Assemble a first aid kit', 3);
+  rec2('binoculars', { binoculars: 1 }, { scrap: 3, wire: 1, cloth: 1 }, 'Lắp ống nhòm', 'Assemble binoculars', 3);
+  rec2('still', { still: 1 }, { waterfilter: 1, scrap: 2, bottle: 1 }, 'Dựng bình chưng cất', 'Set up a water still', 3);
+  rec2('crossbow', { crossbow: 1 }, { wood: 3, scrap: 3, rope: 2, wire: 1 }, 'Chế nỏ', 'Make a crossbow', 3);
+  rec2('signallamp', { signallamp: 1 }, { lantern: 1, scrap: 2, wire: 1 }, 'Lắp đèn tín hiệu', 'Rig a signal lamp', 3);
+  rec2('engine', { engine: 1 }, { scrap: 4, wire: 2, fuel: 1 }, 'Lắp động cơ', 'Assemble an engine', 3);
+  rec2('cannedfood', { cannedfood: 2 }, { food: 3, scrap: 2 }, 'Đóng hộp thực phẩm', 'Can some food', 3);
+
+  D.structures.workshop.d = tx('Mở khóa công thức nâng cao. Cấp 1: đồ dùng cơ bản (đá lửa, bản đồ, áo phao, nồi nấu...). Cấp 2: la bàn, dây điện, nhiên liệu, thùng chứa. Cấp 3: radio, ống nhòm, nỏ, đèn tín hiệu, bình chưng cất, động cơ...', 'Unlocks advanced recipes. Level 1: basic gear (flint, map, life jacket, cooking pot...). Level 2: compass, wire, fuel, storage crate. Level 3: radio, binoculars, crossbow, signal lamp, water still, engine...');
+  D.structures.fire.d = tx('Ấm áp, tốn 1 gỗ mỗi ngày, giúp tín hiệu rõ hơn. Mỗi tối nấu một bữa (1 thức ăn cho mỗi hai người): mỗi người hồi 2 máu, 3 thể lực, 2 tinh thần mỗi cấp. Nghỉ và ngủ hồi ít thể lực hơn 15%.', 'Warmth, burns 1 wood a day, makes the signal clearer. Every evening it cooks a supper (1 food for every two people): each person regains 2 health, 3 energy and 2 morale per level. Rest and sleep give 15% less energy.');
+  D.structures.tower.d = tx('Phát hiện sớm nguy hiểm: mỗi cấp bớt 12% khả năng gặp sự kiện bị tấn công và bớt 5% sát thương khi bị tấn công. Từ cấp 2 giúp thám hiểm tìm thêm. Endless: +1 tín hiệu mỗi đêm mỗi cấp. Classic: +2 tiến độ cứu hộ mỗi đêm mỗi cấp.', 'Spots trouble early: each level makes attack events 12% less likely and takes 5% off attack damage. From level 2 it helps exploring find more. Endless: +1 signal a night per level. Classic: +2 rescue progress a night per level.');
+  D.structures.beacon.d = tx('Mỗi cấp: mọi người +1 tinh thần mỗi đêm (tối đa +3), ít người bỏ đi vì mất hy vọng hơn, thu hút thêm người lạc. Endless: +1 tín hiệu mỗi đêm. Classic: +1 tiến độ cứu hộ mỗi đêm.', 'Each level: everyone gains +1 morale a night (up to +3), fewer people leave in despair, more lost travellers are drawn in. Endless: +1 signal a night. Classic: +1 rescue progress a night.');
 })(typeof window !== 'undefined' ? window : globalThis);

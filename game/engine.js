@@ -58,9 +58,10 @@
   var SHELTER_REQ = { shelter: 0, fire: 0, catcher: 1, trap: 1, garden: 2, well: 2, workshop: 3, palisade: 3, smoker: 3, tower: 4, beacon: 5 };
   /* the store: food and water together, and raw materials, each with a cap that grows with the shelter (gear is unlimited) */
   var STORE_BASE = { food: 10, mat: 30 }, STORE_STEP = { food: 6, mat: 15 };
+  var CRATE_STEP = { food: 6, mat: 12 };   /* each storage crate in the bag (3 at most) */
   var STORE_KIND = { water: 'food', food: 'food', material: 'mat' };
   function storeKind(id) { var it = D.items[id]; return it ? STORE_KIND[it.cat] || null : null; }
-  function storeCap(st, kind) { return STORE_BASE[kind] + STORE_STEP[kind] * (st.camp.shelter || 0); }
+  function storeCap(st, kind) { return STORE_BASE[kind] + STORE_STEP[kind] * (st.camp.shelter || 0) + Math.min(3, st.items.storecrate || 0) * CRATE_STEP[kind]; }
   function storeUsed(st, kind) { var t = 0; for (var id in st.items) if (storeKind(id) === kind) t += st.items[id]; return t; }
   function storeRoom(st, kind) { return Math.max(0, storeCap(st, kind) - storeUsed(st, kind)); }
   function hasRoom(st) { return st.people.length < capacity(st); }
@@ -77,7 +78,8 @@
   function free(st, p) { return limit(st) - p.pos - (st.running ? 0 : planBlocks(p)); }
   function active(st, p) { return p.you || crewActive(st); }
   var RECOVER = 1 / 3;   /* rest and sleep restore a third of the original amounts */
-  function restCalc(st) { var sh = st.camp.shelter || 0; return { en: Math.max(1, Math.round((15 + sh * 2) * RECOVER)), hp: Math.max(1, Math.round((4 + skillLvl(st, 'medicine') * 2 + crewBonus(st, 'heal') * 2 + sh) * RECOVER)) }; }
+  var EN_REST = 0.85;   /* rest and sleep give 15% less energy; the campfire supper gives some back */
+  function restCalc(st) { var sh = st.camp.shelter || 0; return { en: Math.max(1, Math.round((15 + sh * 2) * RECOVER * EN_REST)), hp: Math.max(1, Math.round((4 + skillLvl(st, 'medicine') * 2 + crewBonus(st, 'heal') * 2 + sh) * RECOVER)) }; }
   function sleepCalc(st, pos, nb) {
     var sh = st.camp.shelter || 0, cold = (st.weather === 'cold' || st.weather === 'storm') && !sh, dEn = 0, dHp = 0, slept = 0;
     for (var j = 0; j < nb; j++) {
@@ -85,7 +87,7 @@
       dEn += (nt ? 18 : 8) + (nt ? sh * 2 : 0); dHp += (nt ? 4 : 1) + (nt ? sh : 0); slept += nt ? 1 : 0.5;
     }
     if (cold) { dEn = Math.round(dEn / 2); dHp = Math.round(dHp / 2); slept = slept / 2; }
-    return { en: Math.round(dEn * RECOVER), hp: Math.round(dHp * RECOVER), slept: slept };
+    return { en: Math.round(dEn * RECOVER * EN_REST), hp: Math.round(dHp * RECOVER), slept: slept };
   }
   function enCost(st, a) { var c = EN[a] || 0; if (a === 'explore') c = Math.max(2, c - crewBonus(st, 'explore')); else if (c) c = Math.max(2, c); return c; }
   var NEEDS_EN = ['explore', 'water', 'food', 'mat', 'signal'];
@@ -273,7 +275,7 @@
       if (fx.stats.hp) {
         var h = amt(st, fx.stats.hp);
         if (h < 0) h = -Math.round(-h * 1.6 * st.sev * (st.mode === 'endless' ? 1 + st.day / 28 : 1));
-        if (h < 0 && fx.attack) { var red = Math.min(0.6, defendVal(st) * 0.08); h = -Math.round(-h * (1 - red)); }
+        if (h < 0 && fx.attack) { var red = Math.min(0.6, defendVal(st) * 0.08 + (st.camp.tower || 0) * 0.05); h = -Math.round(-h * (1 - red)); }
         if (h < 0) hurt(st, who, -h, ctx && ctx.cause); else who.hp = clamp(who.hp + h, 0, 100);
         delta.hp = (delta.hp || 0) + h;
       }
@@ -338,6 +340,7 @@
   }
   function addsCrew(o) { return JSON.stringify(o).indexOf('"add"') >= 0; }
   function usesCrew(e) { return JSON.stringify(e).indexOf('{crew}') >= 0 || !!(e.when && e.when.crewMin); }
+  function hostileEv(e) { if (e._host === undefined) e._host = JSON.stringify(e).indexOf('"attack":true') >= 0; return e._host; }
   function pickEvent(st, act, isNight, who) {
     var early = st.day < 4;
     var pool = D.events.filter(function (e) {
@@ -352,6 +355,8 @@
       if (st.seen[e.id] && !e.repeat) w *= 0.04;
       if (st.hist.indexOf(e.id) >= 0) w *= 0.02;
       if (addsCrew(e) && !hasRoom(st)) return 0;
+      if (addsCrew(e)) w *= 1 + 0.25 * Math.min(3, st.camp.beacon || 0);                 /* a stone beacon draws lost travellers */
+      if (st.camp.tower && hostileEv(e)) w *= Math.max(0.4, 1 - 0.12 * st.camp.tower);   /* a watchtower sees trouble coming */
       return w;
     });
   }
@@ -473,7 +478,7 @@
     var L = loc(st), tbl = (L.gather && L.gather.explore) || [];
     var out = {}, e = wpick(st, tbl, function (x) { return x.w === undefined ? 1 : x.w; });
     if (e) out[e.item] = amt(st, e.q || 1);
-    if (skill(st, 'navigation') || count(st, 'compass') || count(st, 'map')) { var e2 = wpick(st, tbl, function (x) { return x.w === undefined ? 1 : x.w; }); if (e2 && rnd(st) < (skillLvl(st, 'navigation') >= 2 ? 0.75 : 0.5)) out[e2.item] = (out[e2.item] || 0) + amt(st, e2.q || 1); }
+    if (skill(st, 'navigation') || count(st, 'compass') || count(st, 'map') || toolBonus(st, 'explore') > 0 || (st.camp.tower || 0) >= 2) { var e2 = wpick(st, tbl, function (x) { return x.w === undefined ? 1 : x.w; }); if (e2 && rnd(st) < (skillLvl(st, 'navigation') >= 2 ? 0.75 : 0.5)) out[e2.item] = (out[e2.item] || 0) + amt(st, e2.q || 1); }
     if (rnd(st) < 0.45) { var kind = pick(st, ['food', 'water', 'mat']), g = gatherRoll(st, who, kind); for (var k in g) out[k] = (out[k] || 0) + Math.max(1, Math.floor(g[k] / 2)); }
     return out;
   }
@@ -745,13 +750,23 @@
     st.people.forEach(function (p) {
       if (fed && p.slept >= SLEEP_FULL) p.hp = clamp(p.hp + Math.max(1, Math.round((3 + shel * 2) * RECOVER)), 0, 100);
       p.en = clamp(p.en + 6, 0, 100);
-      p.mo = clamp(p.mo + (st.fire ? 1 : -1) + (st.camp.beacon ? 1 : 0), 0, 100);
+      p.mo = clamp(p.mo + (st.fire ? 1 : -1) + Math.min(3, st.camp.beacon || 0), 0, 100);
     });
+    /* supper by the fire: it takes food (1 for every two people) and gives each person a little health, energy and morale, more with every fire level (a cooking pot counts as one more) */
+    if (st.fire && st.camp.fire) {
+      var meal = Math.ceil(st.people.length / 2);
+      if (stock(st, 'eat') >= meal) {
+        spendStock(st, 'eat', meal);
+        var fl = Math.min(5, st.camp.fire + (count(st, 'cookpot') ? 1 : 0)), dh = 2 * fl, de = 3 * fl, dm = 2 * fl;
+        st.people.forEach(function (p) { p.hp = clamp(p.hp + dh, 0, 100); p.en = clamp(p.en + de, 0, 100); p.mo = clamp(p.mo + dm, 0, 100); });
+        log(st, 'sys', { vi: 'Bữa tối bên bếp lửa: tốn ' + meal + ' thức ăn, mỗi người hồi ' + dh + ' máu, ' + de + ' thể lực, ' + dm + ' tinh thần.', en: 'Supper by the fire: ' + meal + ' food, and everyone regains ' + dh + ' health, ' + de + ' energy and ' + dm + ' morale.' }, { 'i:food': -meal });
+      } else log(st, 'sys', { vi: 'Không đủ thức ăn để nấu bữa tối bên bếp lửa.', en: 'Not enough food for a supper by the fire.' });
+    }
     var tx = []; reap(st, tx); tx.forEach(function (x) { log(st, 'sys', x); });
     if (you(st).hp <= 0) { die(st, lackW ? cause : { vi: 'Bạn gục ngã vì kiệt sức và thiếu thốn.', en: 'You collapsed from exhaustion and want.' }); return; }
     for (var i = st.people.length - 1; i >= 1; i--) {
       var c = st.people[i];
-      if (c.mo < 18 && rnd(st) < 0.35) { st.people.splice(i, 1); log(st, 'sys', { vi: c.nameVi + ' bỏ đi vì mất hy vọng.', en: c.nameEn + ' leaves, hope lost.' }); }
+      if (c.mo < 18 && rnd(st) < 0.35 * (1 - 0.25 * Math.min(3, st.camp.beacon || 0))) { st.people.splice(i, 1); log(st, 'sys', { vi: c.nameVi + ' bỏ đi vì mất hy vọng.', en: c.nameEn + ' leaves, hope lost.' }); }
     }
     if (st.mode === 'classic') st.rescueP += 6 + (st.fire ? 1 : 0) + (st.camp.tower || 0) * 2 + (st.camp.beacon || 0) + (count(st, 'binoculars') ? 1 : 0);
     if (st.mode !== 'classic') signalNight(st);
