@@ -320,7 +320,7 @@
       var def = D.structures[s], tip = L(def) + '\n' + L(def.d) + (s === 'shelter' ? '\n' + L(S.room) + ': ' + st.people.length + '/' + E.capacity(st) + ' ' + L(S.roomOf) : '');
       return '<li data-c="gold" tabindex="0" data-tip="' + esc(tip) + '">' + ic(def.icon, 18) + '<span>' + esc(L(def)) + '</span><b>' + esc(L(S.level)) + ' ' + st.camp[s] + '</b></li>';
     }).join('');
-    var skills = Object.keys(st.skills).map(function (k) { var sk = D.skills[k]; return '<li data-c="rest" tabindex="0" data-tip="' + esc(L(sk) + '\n' + L(sk.d)) + '">' + ic(sk.icon, 18) + '<span>' + esc(L(sk)) + '</span></li>'; }).join('');
+    var skills = Object.keys(st.skills).map(function (k) { var sk = D.skills[k], lv = E.skillLevel(st, k); return '<li data-c="rest" tabindex="0" data-tip="' + esc(L(sk) + (lv >= 2 ? ' (2/2)' : ' (1/2)') + '\n' + L(lv >= 2 && sk.d2 ? sk.d2 : sk.d)) + '">' + ic(sk.icon, 18) + '<span>' + esc(L(sk)) + (lv >= 2 ? ' II' : '') + '</span></li>'; }).join('');
     var sigHtml = '';
     if (st.mode === 'classic' && st.day >= 6) { var lv = st.signal === 0 ? 0 : st.signal < 3 ? 1 : st.signal < 6 ? 2 : 3; sigHtml = '<li data-c="signal">' + ic('radio-tower', 18) + '<span>' + esc(L(S.signalLvl)) + '</span><b>' + esc(L(S.sig[lv])) + '</b></li>'; }
     return '<section class="plain"><h3 class="label">' + esc(L(S.needs)) + '</h3><ul class="facts">' +
