@@ -102,10 +102,19 @@
   function withRes(st, cost) { var r = reserved(st), n = {}; for (var k in cost) n[k] = cost[k] + (r[k] || 0); return n; }
   function queuedAll(st, a, arg) { var n = 0; st.people.forEach(function (p) { (p.plan || []).forEach(function (x) { if (x.a === a && x.arg === arg) n++; }); }); return n; }
   function genCrew(st, forceTrait) {
-    var names = D.names, i = Math.floor(rnd(st) * Math.max(1, names.vi.length));
+    var names = D.names, taken = {}, ids = {}, free = [];
+    (st.people || []).forEach(function (p) { taken[p.nameVi] = 1; taken[p.nameEn] = 1; ids[p.id] = 1; });
+    (st.namesSeen || []).forEach(function (n) { taken[n] = 1; });
+    names.vi.forEach(function (n, k) { if (!taken[n] && !taken[names.en[k]]) free.push(k); });
+    if (!free.length) { st.namesSeen = []; (st.people || []).forEach(function (p) { taken[p.nameVi] = 1; }); names.vi.forEach(function (n, k) { if (!taken[n]) free.push(k); }); }
+    var i = free.length ? free[Math.floor(rnd(st) * free.length)] : Math.floor(rnd(st) * Math.max(1, names.vi.length));
+    if (names.vi[i]) (st.namesSeen = st.namesSeen || []).push(names.vi[i]);
     var trait = forceTrait || pick(st, D.traitIds);
-    var bs = D.backstories.length ? pick(st, D.backstories) : null;
-    return mkPerson({ id: 'c' + Math.floor(rnd(st) * 1e9), nameVi: names.vi[i] || 'Ẩn danh', nameEn: names.en[i] || names.vi[i] || 'Unknown', trait: trait, mo: 60 + ri(st, 0, 20), bs: bs });
+    var usedBs = {}; (st.people || []).forEach(function (p) { if (p.bs) usedBs[p.bs.vi] = 1; });
+    var freeBs = D.backstories.filter(function (b) { return !usedBs[b.vi]; });
+    var bs = D.backstories.length ? pick(st, freeBs.length ? freeBs : D.backstories) : null;
+    var cid; do { cid = 'c' + Math.floor(rnd(st) * 1e9); } while (ids[cid]);
+    return mkPerson({ id: cid, nameVi: names.vi[i] || 'Ẩn danh', nameEn: names.en[i] || names.vi[i] || 'Unknown', trait: trait, mo: 60 + ri(st, 0, 20), bs: bs });
   }
 
   /* ---------- items and camp ---------- */
